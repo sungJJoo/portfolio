@@ -17,7 +17,7 @@
   position: absolute; top: 0; left: 0; z-index: 1;
   width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box;
   display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+  font-size: 12px; font-weight: 700; line-height: 1;
   color: var(--muted); background: var(--tk-dot); border: 1.5px solid var(--tk-line);
 }
 .tk-s.me::before { color: var(--tk-dot); background: var(--tk-acc); border-color: var(--tk-acc); }

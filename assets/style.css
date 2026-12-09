@@ -155,7 +155,7 @@ img { display: block; max-width: 100%; }
 
 /* 경력 */
 .exp { margin-top: 30px; display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 28px 0; border-top: 2px solid var(--ink); }
-.exp-date { font-size: 14px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.exp-date { font-size: 14px; font-weight: 700; color: var(--accent-ink); }
 .exp-head h3 { margin-top: 4px; font-size: 20px; line-height: 1.4; letter-spacing: -0.02em; }
 .exp-head p { font-size: 15px; color: var(--sub); }
 .exp-body h4 { font-size: 14px; color: var(--muted); font-weight: 700; }
@@ -196,7 +196,7 @@ img { display: block; max-width: 100%; }
 .bar-row > span { color: var(--sub); font-weight: 600; grid-row: span 2; }
 .bar { position: relative; height: 22px; border-radius: 4px; background: var(--box); }
 .bar.after { background: var(--l-ui); }
-.bar i { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar i { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .bar-wrap { padding-right: 84px; }
 
 /* 프로젝트: 선으로 나눈 목록, 회사 프로젝트는 맡은 층을 함께 표시 */
@@ -317,7 +317,7 @@ img { display: block; max-width: 100%; }
 .timeline { margin-top: 24px; display: grid; gap: 28px; }
 .timeline > li { position: relative; padding-left: 22px; border-left: 2px solid var(--line-strong); }
 .timeline > li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--l-ui); }
-.t-date { font-size: 14px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.t-date { font-size: 14px; font-weight: 700; color: var(--accent-ink); }
 .timeline h3 { margin-top: 2px; font-size: 19px; letter-spacing: -0.02em; }
 .t-role { font-size: 15px; color: var(--sub); }
 .timeline ul { margin-top: 8px; display: grid; gap: 4px; }
@@ -325,7 +325,7 @@ img { display: block; max-width: 100%; }
 .awards .alist { margin-top: 24px; border-top: 2px solid var(--ink); }
 .alist li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 13px 0; }
 .alist li + li { border-top: 1px solid var(--line); }
-.a-year { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.a-year { font-size: 14px; color: var(--muted); padding-top: 1px; }
 .a-name { font-size: 15px; font-weight: 600; line-height: 1.55; }
 .a-name small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--sub); }
 

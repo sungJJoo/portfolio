@@ -17,7 +17,7 @@
 .seq-body > .part::before {
   content: counter(pt, decimal-leading-zero); position: absolute; left: -44px; top: 50%; transform: translateY(-50%); z-index: 1;
   width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+  font-size: 12px; font-weight: 700; line-height: 1;
   color: var(--u-dot); background: var(--u-acc); border: 1.5px solid var(--u-acc);
 }
 .seq-body > .part::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -39,7 +39,7 @@
   counter-increment: ac; content: counter(ac, decimal-leading-zero);
   position: absolute; left: -44px; top: 6px; z-index: 1;
   width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+  font-size: 12px; font-weight: 700; line-height: 1;
   color: var(--muted); background: var(--u-dot); border: 1.5px solid var(--u-line);
 }
 .act-row:has(> .act-q:first-child)::before { counter-increment: none; content: "?"; font-size: 14px; color: var(--u-acc); border-color: var(--u-acc); }
