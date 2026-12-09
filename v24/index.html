@@ -190,7 +190,7 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
 .cv li:not(:last-child)::after{content:"";position:absolute;left:5px;top:calc(var(--sp-3) + 19px);bottom:calc(-7px - var(--sp-3));width:2px;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% calc(var(--p)*100%),var(--line)}
 .cv li::before{content:"";position:absolute;left:0;top:calc(var(--sp-3) + 7px);z-index:1;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--acc);border:2px solid var(--acc);transition:background-color .3s,border-color .3s}
 .js .cv li:not(.on)::before{background:var(--bg);border-color:var(--edge)}
-.cv .k{justify-self:start;align-self:start;padding:1px var(--sp-3);border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs-sm);line-height:1.6;white-space:nowrap}
+.cv .k{justify-self:start;align-self:start;font-size:var(--fs-sm);line-height:1.6;white-space:nowrap;padding-top:2px}
 /* 수상: 누르면 설명이 목록 사이에 펼쳐진다(겹치지 않음). 다시 누르거나 Esc로 닫힌다 */
 .cv li.aw{display:block;padding:0 0 0 var(--sp-8);position:relative}
 /* PC 오른쪽 구역 표시: 구역 5개를 세로선 위 점으로 두고 지나온 만큼 선이 찬다. 이름은 마우스를 올릴 때만 */
