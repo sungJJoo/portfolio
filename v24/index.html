@@ -735,9 +735,9 @@ function sync(){
   const gate=location.hash.length<=1;
   root.classList.toggle('gate',gate);
   page.inert=bar.inert=gate;
-  if(gate)scrollTo(0,0);else start();
+  if(gate)scrollTo({top:0,behavior:'instant'});else start();
 }
-function enter(){if(!root.classList.contains('gate'))return;history.pushState(null,'','#projects');scrollTo(0,0);sync();}
+function enter(){if(!root.classList.contains('gate'))return;history.pushState(null,'','#projects');scrollTo({top:0,behavior:'instant'});sync();}
 $('enter').addEventListener('click',e=>{e.preventDefault();enter();});
 // 표지가 끝까지 내려와 있을 때 아래로 가려는 움직임(휠, 방향키, 위로 밀기)도 본문을 연다
 const cover=$('cover'),atEnd=()=>cover.scrollTop+cover.clientHeight>=cover.scrollHeight-2;
