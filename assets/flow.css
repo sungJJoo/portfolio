@@ -17,7 +17,7 @@
   position: absolute; top: 0; left: 0; z-index: 1;
   width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box;
   display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; line-height: 1;
+  font-size: var(--fs-sm); font-weight: 700; line-height: 1;
   color: var(--muted); background: var(--tk-dot); border: 1.5px solid var(--tk-line);
 }
 .tk-s.me::before { color: var(--tk-dot); background: var(--tk-acc); border-color: var(--tk-acc); }
@@ -26,9 +26,9 @@
   content: ""; position: absolute; top: 13px; left: 36px; right: calc(8px - var(--tk-gap)); height: 2px;
   background: linear-gradient(var(--tk-acc), var(--tk-acc)) no-repeat 0 0 / 100% 100%, var(--tk-line);
 }
-.tk-s b { display: block; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.tk-s b { display: block; font-size: var(--fs-md); line-height: 1.45; color: var(--ink); }
 .tk-s.me b { color: var(--tk-acc); }
-.tk-s small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.tk-s small { display: block; margin-top: 4px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
 
 /* 세로 트랙: 휴대폰, 단계가 많아 좁은 화면, 첫 화면 카드 */
 .track.v { grid-auto-flow: row; grid-auto-columns: auto; --tk-gap: 14px; }
