@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/dark.css">
+  <link rel="stylesheet" href="../assets/flow.css">
+  <link rel="stylesheet" href="../assets/uml.css">
 </head>
 <body>
   <header class="nav">
@@ -45,23 +47,23 @@
       <div class="wrap">
         <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>라즈베리파이 시연 화면: QR 코드, 카메라 창, 인식 기록</span></div><img src="../assets/img/smartvision-demo.webp" alt="라즈베리파이 데스크톱에 QR 코드, 카메라 창, 객체 인식 기록 터미널이 떠 있는 시연 화면" width="1144" height="521"></figure>
         <div class="c-fig" role="img" aria-label="카메라 영상을 YOLOv8n으로 인식해 방향과 함께 음성으로 안내하고, 마이크 음성 명령으로 객체 모드와 QR 모드를 바꾸는 흐름">
-          <p class="fig-label">라즈베리파이 5 한 대에서 도는 흐름 (파란 테두리가 제 담당)</p>
-          <div class="flow">
-            <span class="node">PiCamera2<small>실시간 영상</small></span><span class="arr">→</span>
-            <span class="node me">객체 인식<small>YOLOv8n, 위험 객체 12종, 신뢰도 0.5 이상</small></span><span class="arr">→</span>
-            <span class="node">방향 계산<small>화면을 셋으로 나눔</small></span><span class="arr">→</span>
-            <span class="node">음성 안내<small>gTTS로 만들고 pygame으로 재생</small></span>
-          </div>
-          <div class="flow">
-            <span class="node">마이크</span><span class="arr">→</span>
-            <span class="node me">음성 명령<small>speech_recognition, 한국어</small></span><span class="arr">→</span>
-            <span class="node me">모드 전환<small>객체 모드 / QR 메뉴판 모드</small></span>
-          </div>
-          <div class="flow">
-            <span class="node me">QR 모드<small>pyzbar로 주소를 읽음</small></span><span class="arr">→</span>
-            <span class="node">페이지 본문 추출<small>requests, BeautifulSoup</small></span><span class="arr">→</span>
-            <span class="node">음성으로 읽어 줌</span>
-          </div>
+          <p class="fig-label">라즈베리파이 5 한 대에서 도는 흐름 (파랗게 채운 단계가 제 담당)</p>
+          <ol class="track">
+            <li class="tk-s"><b>PiCamera2</b><small>실시간 영상</small></li>
+            <li class="tk-s me"><b>객체 인식</b><small>YOLOv8n, 위험 객체 12종, 신뢰도 0.5 이상</small></li>
+            <li class="tk-s"><b>방향 계산</b><small>화면을 셋으로 나눔</small></li>
+            <li class="tk-s"><b>음성 안내</b><small>gTTS로 만들고 pygame으로 재생</small></li>
+          </ol>
+          <ol class="track">
+            <li class="tk-s"><b>마이크</b></li>
+            <li class="tk-s me"><b>음성 명령</b><small>speech_recognition, 한국어</small></li>
+            <li class="tk-s me"><b>모드 전환</b><small>객체 모드 / QR 메뉴판 모드</small></li>
+          </ol>
+          <ol class="track">
+            <li class="tk-s me"><b>QR 모드</b><small>pyzbar로 주소를 읽음</small></li>
+            <li class="tk-s"><b>페이지 본문 추출</b><small>requests, BeautifulSoup</small></li>
+            <li class="tk-s"><b>음성으로 읽어 줌</b></li>
+          </ol>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 박성주 포트폴리오 첫 페이지 (v16 과 같은 내용, 경로만 저장소 루트 기준. GitHub Pages, 빌드 없는 정적 HTML) -->
+<!-- 박성주 포트폴리오 첫 페이지 (v24 와 같은 내용, 경로만 저장소 루트 기준. GitHub Pages, 빌드 없는 정적 HTML) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -8,9 +8,10 @@
 <meta name="description" content="요구사항을 듣는 일부터 개발, 운영, 운영 뒤 점검까지 맡아 온 웹 개발자 박성주의 포트폴리오">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/fonts/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/flow.css">
 <script>document.documentElement.className='js'+(location.hash.length>1?'':' gate')</script>
 <style>
-:root{--frame:#05060c;--edge:#3a4270;--seat:#1d2446;--soft:#1a2250;--sub:#a9afc6;--acc-2:#b3c1ff;--on-acc:#0a0c14;--bar:rgba(10,12,20,.88);--fs-xs:13px;--fs-sm:14px;--fs-md:15px;--fs-base:17px;--fs-lg:19px;--fs-xl:21px;--fs-2xl:30px;--fs-d1:clamp(40px,5.6vw,80px);--fs-d2:clamp(32px,4.2vw,56px);--fs-d3:clamp(28px,3vw,40px);--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--sp-20:80px;--sp-30:120px;--bg:#0a0c14;--paper:#0e1220;--card:#141a33;--line:#232a4d;--ink:#f5f6fa;--body:#c9cddb;--muted:#8d93ab;--acc:#8fa4ff;--slab:#4a64ea;--red:#ff6b5e;--r:4px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--frame:#0e0f12;--edge:#3d4048;--seat:#2c2e35;--soft:#262c4a;--sub:#c6c8cf;--acc-2:#b3c1ff;--on-acc:#0c0d12;--bar:rgba(27,28,33,.9);--fs-xs:13px;--fs-sm:14px;--fs-md:15px;--fs-base:17px;--fs-lg:19px;--fs-xl:21px;--fs-2xl:30px;--fs-d1:clamp(40px,5.6vw,80px);--fs-d2:clamp(32px,4.2vw,56px);--fs-d3:clamp(28px,3vw,40px);--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--sp-20:80px;--sp-30:120px;--bg:#1b1c21;--paper:#202127;--card:#25262d;--line:#303239;--ink:#f4f4f5;--body:#d2d3d9;--muted:#a0a3ad;--acc:#8fa4ff;--slab:#4a64ea;--red:#ff6b5e;--r:4px;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--sp-20);background:var(--bg)}
 body{background:var(--bg);color:var(--body);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:var(--fs-base);line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -166,11 +167,7 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
 .ppv p{margin-top:var(--sp-3);font-size:var(--fs-sm);color:var(--muted)}
 .thumb{aspect-ratio:16/10;background:var(--frame);display:grid;place-items:center;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-.diagram{display:grid;justify-items:center;gap:var(--sp-2);font-size:var(--fs-md);color:var(--ink)}
-.diagram span{padding:var(--sp-2) var(--sp-5);border:1px solid var(--edge);border-radius:var(--r);font-weight:700}
-.diagram small{font-weight:400;color:var(--muted);margin-left:var(--sp-2)}
-.diagram .me{border-color:var(--acc);background:var(--soft)}
-.diagram i{font-style:normal;color:var(--muted);line-height:1}
+.thumb .track{--tk-bg:var(--frame);margin:0}
 
 /* 가르친 경험과 부족한 점 */
 .flow{background:var(--paper)}
@@ -184,25 +181,41 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
 .cv>div>div{margin-bottom:var(--sp-12)}
 .cv h3{font-size:var(--fs-base);color:var(--acc);font-weight:700;padding-bottom:var(--sp-3);border-bottom:1px solid var(--line);margin-bottom:var(--sp-2)}
 .cv ul{list-style:none;padding:0}
-.cv li{display:grid;grid-template-columns:140px 1fr;gap:var(--sp-4);padding:var(--sp-3) 0;font-size:var(--fs-base);line-height:1.6;color:var(--ink)}
+.cv li{display:grid;grid-template-columns:160px 1fr;gap:var(--sp-4);padding:var(--sp-3) 0;font-size:var(--fs-base);line-height:1.6;color:var(--ink)}
 .cv .k{font-size:var(--fs-md);color:var(--body);padding-top:2px}
 .cv small{display:block;color:var(--sub);font-size:var(--fs-md)}
-/* 수상: 마우스를 올리거나 누르면 설명 카드가 뜬다 */
-.cv li.aw{display:block;padding:0;position:relative}
-.aw-b{display:grid;grid-template-columns:140px 1fr auto;gap:var(--sp-4);width:100%;padding:var(--sp-3) 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+/* 이력: 점과 세로선으로 이은 진행 타임라인. 스크롤하는 만큼 선이 파랗게 차고 지나온 점이 켜진다(스크립트 없으면 다 찬 상태) */
+.cv li,.cv li.aw{position:relative;padding-left:var(--sp-8);--p:1}
+.js .cv li{--p:0}
+.cv li:not(:last-child)::after{content:"";position:absolute;left:5px;top:calc(var(--sp-3) + 19px);bottom:calc(-7px - var(--sp-3));width:2px;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% calc(var(--p)*100%),var(--line)}
+.cv li::before{content:"";position:absolute;left:0;top:calc(var(--sp-3) + 7px);z-index:1;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--acc);border:2px solid var(--acc);transition:background-color .3s,border-color .3s}
+.js .cv li:not(.on)::before{background:var(--bg);border-color:var(--edge)}
+.cv .k{justify-self:start;align-self:start;font-size:var(--fs-sm);line-height:1.6;white-space:nowrap;padding-top:2px}
+/* 수상: 누르면 설명이 목록 사이에 펼쳐진다(겹치지 않음). 다시 누르거나 Esc로 닫힌다 */
+.cv li.aw{display:block;padding:0 0 0 var(--sp-8);position:relative}
+/* PC 오른쪽 구역 표시: 구역 5개를 세로선 위 점으로 두고 지나온 만큼 선이 찬다. 이름은 마우스를 올릴 때만 */
+.rail{position:fixed;right:var(--sp-6);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:var(--sp-6);--p:0}
+.rail::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% calc(var(--p)*100%),var(--line);transition:background-size .3s}
+.rail a{position:relative;display:block;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--edge);transition:transform .2s,background-color .2s,border-color .2s}
+.rail a.done{border-color:var(--acc)}
+.rail a.on{background:var(--acc);border-color:var(--acc);transform:scale(1.3)}
+.rail span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:var(--fs-sm);color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s}
+.rail:hover span{opacity:1}
+.rail a.on span{color:var(--ink)}
+.gate .rail{display:none}
+@media (max-width:1199px){.rail{display:none}}
+.aw-b{display:grid;grid-template-columns:160px 1fr auto;gap:var(--sp-4);width:100%;padding:var(--sp-3) 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .aw-b>span:nth-child(2){transition:color .2s}
 .aw-b i{font-style:normal;font-size:var(--fs-xl);line-height:1.4;color:var(--muted);transition:transform .25s var(--ease),color .2s}
-.aw-card{position:absolute;left:0;right:0;top:calc(100% - 2px);z-index:5;padding:var(--sp-4) var(--sp-5);background:var(--card);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+.aw-card{display:none;margin:0 0 var(--sp-3);padding:var(--sp-4) var(--sp-5);background:var(--card);border:1px solid var(--edge);border-radius:var(--r)}
 .aw-card p{font-size:var(--fs-md);line-height:1.65;color:var(--body)}
 .aw-card p:first-child{color:var(--ink);font-weight:700}
 .aw-card .role{display:inline-block;margin-left:var(--sp-3);padding:1px var(--sp-2);font-size:var(--fs-xs);font-style:normal;font-weight:700;color:var(--acc);border:1px solid currentColor;border-radius:var(--r);vertical-align:1px;white-space:nowrap}
-.aw.open .aw-card,.aw:has(.aw-b:focus-visible) .aw-card{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
-.aw.open .aw-b>span:nth-child(2),.aw:has(.aw-b:focus-visible) .aw-b>span:nth-child(2){color:var(--acc)}
+.aw.open .aw-card{display:block}
+.aw.open .aw-b>span:nth-child(2){color:var(--acc)}
 .aw.open .aw-b i{transform:rotate(45deg);color:var(--acc)}
 @media (hover:hover){
-  .aw:hover .aw-card{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
-  .aw:hover .aw-b>span:nth-child(2){color:var(--acc)}
-  .aw:hover .aw-b i{transform:rotate(45deg);color:var(--acc)}
+  .aw-b:hover>span:nth-child(2),.aw-b:hover i{color:var(--acc)}
 }
 /* 기술: 공식 아이콘을 붙인 칩 */
 .sk-h{font-size:var(--fs-base);color:var(--acc);font-weight:700;padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
@@ -229,6 +242,7 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
   section{padding:var(--sp-20) 0}
   .cover{align-items:start}
   .cover::before{inset:0 0 auto 0;height:84px;clip-path:polygon(0 0,100% 0,100% 25%,0 100%)}
+  .cover .fx{inset:0 0 auto 0;height:84px;clip-path:polygon(0 0,100% 0,100% 25%,0 100%)}
   .cover .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:var(--sp-20);padding-bottom:var(--sp-6)}
   .cover .wrap>div{grid-column:auto}
   .info,.hint{display:none}
@@ -283,6 +297,23 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
   .skills .k{padding-top:0}
   .bye{padding:var(--sp-30) 0 var(--sp-30);clip-path:polygon(0 30px,100% 0,100% 100%,0 100%)}
 }
+
+/* v21: 본문은 한 단계 밝은 숯색, 표지는 거의 검정에 파란 면 안 픽셀 디더(둥근 빛은 모두 뺌). 화면에서만. 바탕은 위에서 아래로 조금씩 밝아지고, 표지에는 느리게 흐르는 색면, 큰 숫자 구역에는 들어올 때 한 번 켜지는 빛 */
+@media screen{
+  html{background:#18191d}
+  body{background:linear-gradient(180deg,#18191d 0%,#1b1c21 45%,#1f2025 100%)}
+  .apply,.flow{background:rgba(255,255,255,.04)}
+  .cover::before{z-index:0;opacity:.9}
+  .cover .wrap{z-index:1}
+  .cover{background:#050506}
+  .fx{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .cover .fx{clip-path:polygon(0 0,24% 0,40% 100%,0 100%)}
+  .cover:has(.fx.on)::before{display:none}
+  .bye{position:relative}
+  .bye .wrap{position:relative;z-index:1}
+  .bye p{color:#fff}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -295,22 +326,24 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
   :root{--bg:#ffffff;--paper:#f7f8fa;--card:#f2f4f8;--line:#e1e4ea;--ink:#0e1530;--body:#3a4256;--muted:#5d6580;--acc:#2a3fc4;--slab:#4a64ea;--red:#d0342c;--edge:#cbd0da;--seat:#e1e4ea;--soft:#e8ecff;--sub:#525a72;--acc-2:#2335a8;--on-acc:#ffffff;--bar:rgba(255,255,255,.92);--frame:#f2f4f8}
   html{scroll-padding-top:0}
   body{font-size:var(--fs-md)}
-  header,.hint,.ppv,#run,.switch,.bye .btn,.cover .cta,.cover::before{display:none!important}
+  header,.hint,.ppv,#run,.switch,.bye .btn,.cover .cta,.cover::before,.fx{display:none!important}
   .js .cover,.js:not(.gate) .cover{position:static;overflow:visible;transform:none;visibility:visible;min-height:0;display:block}
   .cover .wrap{display:block;padding:0 0 var(--sp-12)}
   .cover .up{animation:none!important;opacity:1!important}
   .js .rv{opacity:1!important;transform:none!important;transition:none!important}
   .plist{grid-template-columns:minmax(0,1fr)}
-  .aw-card{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:var(--sp-1) 0 0}
+  .aw-card{display:block;margin:0;border:0;background:none;padding:var(--sp-1) 0 0}
   .aw-b i{display:none}
-  .prow,.ways li,.aw,figure,.diagram,.ba,.gauge,.chips{break-inside:avoid}
+  .rail,.cv li::after,.cv li::before{display:none}
+  .cv li,.cv li.aw{padding-left:0}
+  .prow,.ways li,.aw,figure,.ba,.gauge,.chips{break-inside:avoid}
   h2,h3{break-after:avoid}
 }
 </style>
 </head>
 <body>
 
-<div class="cover" id="cover">
+<div class="cover" id="cover"><div class="fx" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <p class="hi up" style="--i:0">안녕하세요, 박성주입니다.</p>
@@ -368,11 +401,11 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
       <div class="ppv" aria-hidden="true">
         <div class="view">
           <div class="thumb"><img src="assets/img/fox-site.webp" alt="" width="1200" height="605" loading="lazy"></div>
-          <div class="thumb"><div class="diagram"><span>프로토타입<small>Next.js</small></span><i>↓</i><span>퍼블리싱<small>HTML, CSS</small></span><i>↓</i><span class="me">서버<small>Express, SQLite</small></span></div></div>
+          <div class="thumb"><ol class="track v"><li class="tk-s"><b>프로토타입</b><small>Next.js</small></li><li class="tk-s"><b>퍼블리싱</b><small>HTML, CSS</small></li><li class="tk-s me"><b>서버</b><small>Express, SQLite</small></li></ol></div>
           <div class="thumb"><img src="assets/img/smartvision-demo.webp" alt="" width="1144" height="521" loading="lazy"></div>
           <div class="thumb"><img src="assets/video/scheduler.webp" alt="" width="1280" height="800" loading="lazy"></div>
           <div class="thumb contain"><img src="assets/img/plantify-web.webp" alt="" width="564" height="498" loading="lazy"></div>
-          <div class="thumb"><div class="diagram"><span class="me">인물 구분<small>InsightFace</small></span><i>↓</i><span>분리, 추적<small>Detectron2</small></span><i>↓</i><span>배경 복원<small>인페인팅</small></span></div></div>
+          <div class="thumb"><ol class="track v"><li class="tk-s me"><b>인물 구분</b><small>InsightFace</small></li><li class="tk-s"><b>분리, 추적</b><small>Detectron2</small></li><li class="tk-s"><b>배경 복원</b><small>인페인팅</small></li></ol></div>
           <div class="thumb"><img src="assets/video/bank.webp" alt="" width="1280" height="664" loading="lazy"></div>
         </div>
         <p id="ppvName">FOX AI 연구소 공식 사이트와 관리자 CMS</p>
@@ -583,7 +616,7 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
   </div>
 </section>
 
-<section class="bye">
+<section class="bye"><div class="fx" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="rv">왜 필요한지 먼저 묻고,<br>만든 뒤에도 책임지겠습니다.</h2>
     <p class="rv" style="--i:1">끝까지 봐 주셔서 감사합니다. 서울, 경기, 대전에서 일할 수 있습니다.<br>shim.never60@gmail.com</p>
@@ -592,6 +625,7 @@ h1{font-size:var(--fs-d2);line-height:1.24;letter-spacing:-.04em;font-weight:800
 </section>
 
 </main>
+<nav class="rail" id="rail" aria-hidden="true"><a href="#projects" data-s="projects" tabindex="-1"><span>프로젝트</span></a><a href="#story" data-s="story" tabindex="-1"><span>일하는 방식</span></a><a href="#fox" data-s="fox" tabindex="-1"><span>연구소 사이트</span></a><a href="#apply" data-s="apply" tabindex="-1"><span>수강 신청</span></a><a href="#cv" data-s="cv" tabindex="-1"><span>이력</span></a></nav>
 
 <script>
 // 시드 고정 난수 (같은 시드면 같은 결과)
@@ -716,8 +750,25 @@ $('home').addEventListener('click',e=>{e.preventDefault();history.pushState(null
 addEventListener('popstate',sync);
 addEventListener('hashchange',sync);
 sync();
+// 이력 타임라인과 오른쪽 구역 표시: 스크롤 위치만큼 선을 채우고 지나온 점을 켠다
+const rail=$('rail'),dots=[...rail.querySelectorAll('a')],secs=dots.map(a=>$(a.dataset.s)),cvs=[...document.querySelectorAll('.cv ul')];
+function prog(){
+  const mid=innerHeight*.6;
+  cvs.forEach(ul=>{const ls=[...ul.children],t=ls.map(li=>li.getBoundingClientRect().top+18);ls.forEach((li,i)=>{li.classList.toggle('on',still||t[i]<mid);if(i<ls.length-1)li.style.setProperty('--p',still?1:Math.min(1,Math.max(0,(mid-t[i])/(t[i+1]-t[i]))));});});
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i;});
+  dots.forEach((a,i)=>{a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur);});
+  rail.style.setProperty('--p',Math.max(0,cur)/(secs.length-1));
+}
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;prog();});}},{passive:true});
+addEventListener('resize',prog);prog();
 // 다른 페이지에서 #위치로 들어오면 브라우저가 위치를 못 잡는 경우가 있어, 다 읽은 뒤 한 번 더 맞춘다
 if(location.hash.length>1)addEventListener('load',()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+</script>
+<script type="module">
+import { mountDither } from './assets/fx/dither.js';
+const [cover, bye] = document.querySelectorAll('.fx');
+mountDither(cover, { back: '#050506', front: '#4a64ea', shape: 2 });
+mountDither(bye, { back: '#4a64ea', front: '#3f58dc', shape: 4, speed: 0.4, frame: 40000 });
 </script>
 </body>
 </html>

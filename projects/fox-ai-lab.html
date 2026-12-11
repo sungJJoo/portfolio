@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/dark.css">
+  <link rel="stylesheet" href="../assets/flow.css">
+  <link rel="stylesheet" href="../assets/uml.css">
   <script src="../assets/demo.js" defer></script>
 </head>
 <body>
@@ -68,16 +70,16 @@
           <div>
             <div class="c-fig" role="img" aria-label="CMS에서 저장하면 Apps Script를 거쳐 GitHub에 저장되고, 본사 서버의 페이지가 GitHub Pages의 내용을 읽는 구조">
               <p class="fig-label">내용을 고치는 길</p>
-              <div class="flow">
-                <span class="node">관리자 CMS<small>이름과 비밀번호 로그인</small></span><span class="arr">→</span>
-                <span class="node me">저장 대행<small>Apps Script, GitHub 토큰 보관</small></span><span class="arr">→</span>
-                <span class="node">GitHub<small>data/*.json과 사진, 한 번의 커밋</small></span>
-              </div>
+              <ol class="track">
+                <li class="tk-s"><b>관리자 CMS</b><small>이름과 비밀번호 로그인</small></li>
+                <li class="tk-s me"><b>저장 대행</b><small>Apps Script, GitHub 토큰 보관</small></li>
+                <li class="tk-s"><b>GitHub</b><small>data/*.json과 사진, 한 번의 커밋</small></li>
+              </ol>
               <p class="fig-label">내용을 보여 주는 길</p>
-              <div class="flow">
-                <span class="node">GitHub Pages<small>1~2분 안에 배포</small></span><span class="arr">→</span>
-                <span class="node">본사 서버 페이지 (ai.foxconnect.kr)<small>화면 틀만 두고, 열 때마다 최신 내용을 읽음</small></span>
-              </div>
+              <ol class="track">
+                <li class="tk-s"><b>GitHub Pages</b><small>1~2분 안에 배포</small></li>
+                <li class="tk-s"><b>본사 서버 페이지 (ai.foxconnect.kr)</b><small>화면 틀만 두고, 열 때마다 최신 내용을 읽음</small></li>
+              </ol>
               <p class="fig-note">내용을 바꿀 때는 본사 업로드가 필요 없고, 화면 코드를 바꿀 때만 업로드를 요청합니다.</p>
             </div>
           </div>

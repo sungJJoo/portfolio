@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/dark.css">
+  <link rel="stylesheet" href="../assets/flow.css">
+  <link rel="stylesheet" href="../assets/uml.css">
   <script src="../assets/demo.js" defer></script>
 </head>
 <body>
@@ -48,12 +50,12 @@
         <p class="fig-note">원래 윈도우 콘솔용이라 키 입력, 화면 지우기, 잠깐 멈추기 세 가지만 리눅스용으로 바꿔 끼워 실행하고 녹화했습니다.</p>
         <div class="c-fig" role="img" aria-label="회원가입과 로그인, 계좌 개설, 입출금과 송금, 거래 내역, JSON 파일 저장으로 이어지는 기능 구성">
           <p class="fig-label">기능 구성</p>
-          <div class="flow">
-            <span class="node">회원가입, 로그인<small>아이디 중복 검사, 비밀번호 가림</small></span><span class="arr">→</span>
-            <span class="node">계좌 개설<small>은행 코드 + 연도 + 난수, 1인 5개까지</small></span><span class="arr">→</span>
-            <span class="node">입금, 출금, 송금<small>잔액 확인, 같은 계좌 송금 차단</small></span><span class="arr">→</span>
-            <span class="node">거래 내역<small>계좌마다 최근 20건</small></span>
-          </div>
+          <ol class="track">
+            <li class="tk-s"><b>회원가입, 로그인</b><small>아이디 중복 검사, 비밀번호 가림</small></li>
+            <li class="tk-s"><b>계좌 개설</b><small>은행 코드 + 연도 + 난수, 1인 5개까지</small></li>
+            <li class="tk-s"><b>입금, 출금, 송금</b><small>잔액 확인, 같은 계좌 송금 차단</small></li>
+            <li class="tk-s"><b>거래 내역</b><small>계좌마다 최근 20건</small></li>
+          </ol>
           <div class="flow">
             <span class="node me">JSON 파일 저장과 불러오기<small>DB 없이 읽기와 쓰기를 직접 구현</small></span>
           </div>
@@ -89,7 +91,7 @@
           <div>
             <figure class="uml">
               <figcaption class="fig-label">클래스 다이어그램: 데이터 구조 (C 구조체)</figcaption>
-              <div class="classes"><div class="cls"><b>User</b><ul><li>char name[50]</li><li>char id[50]</li><li>char password[50]</li><li>Account account[5]</li><li>int accountCount</li></ul></div><span class="assoc" role="presentation"><i>1</i><em>0..5</em><small>최대 5개</small></span><div class="cls"><b>Account</b><ul><li>char accountname[50]</li><li>char accountNumber[14]</li><li>char openDate[20]</li><li>long long balance</li><li>Transaction history[20]</li><li>int historyCount</li></ul></div><span class="assoc" role="presentation"><i>1</i><em>0..20</em><small>최근 20건</small></span><div class="cls"><b>Transaction</b><ul><li>char date[20]</li><li>char description[100]</li><li>long long amount</li><li>long long balanceAfter</li></ul></div></div>
+              <div class="classes"><div class="cls"><b>User</b><ul><li><i>char</i> name[50]</li><li><i>char</i> id[50]</li><li><i>char</i> password[50]</li><li><i>Account</i> account[5]</li><li><i>int</i> accountCount</li></ul></div><span class="assoc" role="presentation"><i>1</i><em>0..5</em><small>최대 5개</small></span><div class="cls"><b>Account</b><ul><li><i>char</i> accountname[50]</li><li><i>char</i> accountNumber[14]</li><li><i>char</i> openDate[20]</li><li><i>long long</i> balance</li><li><i>Transaction</i> history[20]</li><li><i>int</i> historyCount</li></ul></div><span class="assoc" role="presentation"><i>1</i><em>0..20</em><small>최근 20건</small></span><div class="cls"><b>Transaction</b><ul><li><i>char</i> date[20]</li><li><i>char</i> description[100]</li><li><i>long long</i> amount</li><li><i>long long</i> balanceAfter</li></ul></div></div>
               <p class="uml-note">사용자는 최대 100명까지 배열에 담고, 켤 때 JSON 파일에서 불러와 끌 때 다시 저장합니다. 파일을 쓰고 읽는 코드도 직접 만들었습니다.</p>
             </figure>
           </div>

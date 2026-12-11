@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/dark.css">
+  <link rel="stylesheet" href="../assets/flow.css">
+  <link rel="stylesheet" href="../assets/uml.css">
 </head>
 <body>
   <header class="nav">
@@ -44,15 +46,15 @@
     <section class="d-visual">
       <div class="wrap">
         <div class="c-fig" role="img" aria-label="영상 업로드부터 얼굴로 인물 구분, 사람 분리, 추적, 배경 복원까지의 처리 순서">
-          <p class="fig-label">처리 순서 (파란 테두리가 제 담당)</p>
-          <div class="flow">
-            <span class="node">영상 업로드</span><span class="arr">→</span>
-            <span class="node me">얼굴로 인물 구분<small>InsightFace, 인물 ID와 대표 얼굴</small></span><span class="arr">→</span>
-            <span class="node">지울 사람 선택<small>사용자가 화면에서 고름</small></span><span class="arr">→</span>
-            <span class="node">사람 분리<small>Detectron2</small></span><span class="arr">→</span>
-            <span class="node">추적<small>정방향과 역방향</small></span><span class="arr">→</span>
-            <span class="node">배경 복원<small>인페인팅</small></span>
-          </div>
+          <p class="fig-label">처리 순서 (파랗게 채운 단계가 제 담당)</p>
+          <ol class="track">
+            <li class="tk-s"><b>영상 업로드</b></li>
+            <li class="tk-s me"><b>얼굴로 인물 구분</b><small>InsightFace, 인물 ID와 대표 얼굴</small></li>
+            <li class="tk-s"><b>지울 사람 선택</b><small>사용자가 화면에서 고름</small></li>
+            <li class="tk-s"><b>사람 분리</b><small>Detectron2</small></li>
+            <li class="tk-s"><b>추적</b><small>정방향과 역방향</small></li>
+            <li class="tk-s"><b>배경 복원</b><small>인페인팅</small></li>
+          </ol>
         </div>
       </div>
     </section>

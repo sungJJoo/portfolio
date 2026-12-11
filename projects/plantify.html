@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/dark.css">
+  <link rel="stylesheet" href="../assets/flow.css">
+  <link rel="stylesheet" href="../assets/uml.css">
 </head>
 <body>
   <header class="nav">
@@ -49,12 +51,12 @@
         </div>
         <div class="c-fig" role="img" aria-label="아두이노가 센서 값을 UART로 ESP32에 보내고, ESP32가 JSON으로 바꿔 웹소켓으로 화면에 보내는 흐름">
           <p class="fig-label">값이 화면까지 가는 길</p>
-          <div class="flow">
-            <span class="node">아두이노 UNO<small>센서 7종을 1초마다 읽고 보정</small></span><span class="arr">→</span>
-            <span class="node">UART 9600bps<small>값 7개를 쉼표로 묶어 전송</small></span><span class="arr">→</span>
-            <span class="node">ESP32-CAM<small>JSON으로 바꿔 웹소켓으로 전송</small></span><span class="arr">→</span>
-            <span class="node">웹 페이지<small>센서 표와 카메라 영상</small></span>
-          </div>
+          <ol class="track">
+            <li class="tk-s"><b>아두이노 UNO</b><small>센서 7종을 1초마다 읽고 보정</small></li>
+            <li class="tk-s"><b>UART 9600bps</b><small>값 7개를 쉼표로 묶어 전송</small></li>
+            <li class="tk-s"><b>ESP32-CAM</b><small>JSON으로 바꿔 웹소켓으로 전송</small></li>
+            <li class="tk-s"><b>웹 페이지</b><small>센서 표와 카메라 영상</small></li>
+          </ol>
         </div>
       </div>
     </section>
