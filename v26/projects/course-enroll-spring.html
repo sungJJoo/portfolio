@@ -1,0 +1,184 @@
+<!-- 프로젝트 상세: 수강 신청 API, Spring Boot로 다시 만들기 (v26 검수용, 원본은 비공개 저장소 course-enroll-spring) -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수강 신청 API, Spring Boot로 다시 만들기 | 박성주 포트폴리오</title>
+  <meta name="description" content="Node.js로 만든 수강 신청의 핵심을 Spring Boot와 MySQL로 옮겨, 동시 신청에서 정원을 지키는 잠금 방식 세 가지를 비교하고 부하 테스트한 프로젝트입니다.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/dark.css">
+  <link rel="stylesheet" href="../../assets/flow.css">
+  <link rel="stylesheet" href="../../assets/uml.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="../index.html">박성주</a>
+      <nav aria-label="주요 메뉴">
+        <a href="../index.html#projects" aria-current="page">프로젝트</a>
+        <a href="../index.html#story">일하는 방식</a>
+        <a class="hide-m" href="../index.html#fox">연구소 사이트</a>
+        <a class="hide-m" href="../index.html#apply">수강 신청</a>
+        <a href="../index.html#cv">이력</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="d-head">
+      <div class="wrap">
+        <a class="back" href="../index.html#projects"><svg class="ico" width="16" height="16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>프로젝트 목록</a>
+        <h1>수강 신청 API, Spring Boot로 다시 만들기</h1>
+        <p class="p-meta"><span class="chip chip-accent">개인 프로젝트</span>2026.12</p>
+        <p class="d-summary">우송대 누리집(Node.js, SQLite)의 수강 신청 핵심을 Spring Boot와 MySQL로 옮겼습니다. 정원이 있는 과정에 사람이 동시에 몰릴 때 정원을 넘기지 않는 방법을 직접 재현하고 비교했습니다.</p>
+        <p class="layers d-layers" aria-label="맡은 층"><span class="k-plan">기획</span><span class="on k-api">서버</span><span class="k-ui">화면</span><span class="k-ops">운영</span></p>
+        <dl class="facts">
+          <div><dt>역할</dt><dd>설계, 개발, 측정</dd></div>
+          <div><dt>인원</dt><dd>1명</dd></div>
+          <div><dt>기술</dt><dd>Java 21, Spring Boot 4.2, Spring Data JPA<br>MySQL 8.4, JUnit 5, Testcontainers, k6</dd></div>
+          <div><dt>상태</dt><dd>1~4단계 완료<br>화면, 로그인, 관리자 기능은 범위 밖</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="d-visual">
+      <div class="wrap">
+        <div class="c-fig" role="img" aria-label="진행한 네 단계">
+          <p class="fig-label">진행한 네 단계</p>
+          <ol class="track">
+            <li class="tk-s me"><b>API 뼈대와 테스트</b><small>과정 조회, 신청, 취소. Testcontainers로 실제 MySQL, GitHub Actions</small></li>
+            <li class="tk-s me"><b>정원 초과 재현</b><small>보호 없이 100명 동시 신청</small></li>
+            <li class="tk-s me"><b>잠금 방식 3가지 비교</b><small>조건부 INSERT, 비관적 락, 낙관적 락</small></li>
+            <li class="tk-s me"><b>k6 부하 테스트</b><small>100명, 1,000명, 1만 명. Node 버전과 비교</small></li>
+          </ol>
+          <p class="fig-note">수치는 모두 로컬 테스트 환경 기준입니다. 서버, MySQL(Docker), 부하 도구를 같은 Windows PC에서 돌렸습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="d-body">
+      <div class="wrap">
+        <div class="d-section">
+          <h2>개요</h2>
+          <div>
+            <p>우송대 누리집은 Node.js와 SQLite로 만들었고, 부하 실험으로 1만 명이 동시에 신청해도 정원을 지키는 것까지 확인했습니다. 그런데 SQLite는 쓰기를 DB 전체에서 한 번에 하나씩만 합니다. 줄 단위로 잠그는 MySQL에서도 같은 방법이 통하는지 확인하려고, 수강 신청 핵심만 Spring Boot로 다시 만들었습니다.</p>
+            <p>API는 과정 조회(GET /programs/{id}), 수강 신청(POST /programs/{id}/applications), 신청 취소 세 가지입니다. 중복과 정원 마감은 409, 접수 기간이 아니면 400으로 답하고, 오류는 RFC 9457 형식에 한국어 안내를 담았습니다.</p>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h2>다이어그램</h2>
+          <div>
+            <figure class="uml">
+              <figcaption class="fig-label">시퀀스 다이어그램: 정원 1명인 과정에 두 사람이 동시에 신청할 때</figcaption>
+              <div class="uml-scroll"><div class="seq" style="--n:3">
+                <div class="seq-head"><span>신청 A<small>요청 하나</small></span><span>신청 B<small>요청 하나</small></span><span>MySQL<small>과정과 신청 테이블</small></span></div>
+                <ol class="seq-body">
+                <li class="part"><span>보호 없이 세고 나서 저장</span></li>
+                <li class="m r" style="--from:1;--to:4;--span:3"><span class="sr-only">신청 A → MySQL: </span>신청 수 세기</li>
+                <li class="m r" style="--from:2;--to:4;--span:2"><span class="sr-only">신청 B → MySQL: </span>신청 수 세기</li>
+                <li class="m l ret" style="--from:1;--to:4;--span:3"><span class="sr-only">MySQL → 신청 A, B: </span>둘 다 0명, 자리 있음</li>
+                <li class="m r" style="--from:1;--to:4;--span:3"><span class="sr-only">신청 A → MySQL: </span>저장</li>
+                <li class="m r" style="--from:2;--to:4;--span:2"><span class="sr-only">신청 B → MySQL: </span>저장</li>
+                <li class="note" style="--from:3;--to:5;--span:1"><span class="sr-only">MySQL: </span>정원 1명에 2건 저장</li>
+                <li class="part"><span>비관적 락 (API에 쓴 방식)</span></li>
+                <li class="m r" style="--from:1;--to:4;--span:3"><span class="sr-only">신청 A → MySQL: </span>과정 줄을 잠그고 세기 (SELECT … FOR UPDATE)</li>
+                <li class="m r" style="--from:2;--to:4;--span:2"><span class="sr-only">신청 B → MySQL: </span>같은 줄 잠금 요청</li>
+                <li class="note" style="--from:3;--to:5;--span:1"><span class="sr-only">MySQL: </span>B는 A가 끝날 때까지 기다림</li>
+                <li class="m r" style="--from:1;--to:4;--span:3"><span class="sr-only">신청 A → MySQL: </span>저장하고 잠금 풀기</li>
+                <li class="m l ret" style="--from:2;--to:4;--span:2"><span class="sr-only">MySQL → 신청 B: </span>1명, 정원 마감 (409)</li>
+                </ol>
+              </div></div>
+              <p class="uml-note">잠그는 범위는 그 과정 한 줄이라, 다른 과정의 신청은 서로 기다리지 않습니다.</p>
+            </figure>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h2>측정</h2>
+          <div>
+            <p class="fig-label">정원 초과 재현: 정원 1명, 100명 동시 신청, 5회</p>
+            <table class="ptable">
+              <thead><tr><th>DB 연결 수</th><th>저장된 신청 (5회)</th><th>정원 초과</th></tr></thead>
+              <tbody>
+                <tr><td>5</td><td>5, 5, 5, 5, 5</td><td>4명</td></tr>
+                <tr><td>10 (기본값)</td><td>10, 10, 10, 10, 10</td><td>9명</td></tr>
+                <tr><td>20</td><td>20, 20, 20, 20, 20</td><td>19명</td></tr>
+              </tbody>
+            </table>
+            <p>"세고 나서 저장"은 동시에 들어올 수 있는 만큼 넘쳤고, 이 환경에서는 그 수가 DB 연결 수였습니다.</p>
+
+            <p class="fig-label" style="margin-top:var(--sp-8)">잠금 방식 3가지: 같은 조건, 방식마다 5회 (재시도를 넣은 뒤)</p>
+            <table class="ptable">
+              <thead><tr><th>방식</th><th>정원 초과</th><th>재시도 (회차별)</th></tr></thead>
+              <tbody>
+                <tr><td>조건부 INSERT (SQL 한 문장, 누리집에서 쓴 방식)</td><td>0건</td><td>0, 0, 0, 1, 1</td></tr>
+                <tr><td>비관적 락 (과정 줄을 먼저 잠금)</td><td>0건</td><td>0, 0, 0, 0, 0</td></tr>
+                <tr><td>낙관적 락 (버전 번호로 충돌 감지)</td><td>0건</td><td>9, 11, 9, 10, 9</td></tr>
+              </tbody>
+            </table>
+
+            <p class="fig-label" style="margin-top:var(--sp-8)">k6 부하 테스트: 정원 30석, 인원마다 3회, 비관적 락</p>
+            <table class="ptable">
+              <thead><tr><th>인원</th><th>p95, 응답 받은 요청 (3회)</th><th>누리집(Node) p95</th></tr></thead>
+              <tbody>
+                <tr><td>100</td><td>615~691ms</td><td>63ms</td></tr>
+                <tr><td>1,000</td><td>1,098~1,913ms</td><td>337ms</td></tr>
+                <tr><td>1만</td><td>2,855~6,979ms</td><td>5,310ms</td></tr>
+              </tbody>
+            </table>
+            <p>9회 모두 DB에 저장된 신청은 정확히 30건, 서버 오류(5xx)는 0건이었습니다.</p>
+            <p>1,000명부터는 접속 자체를 거부당한 요청이 52~88%였습니다. Windows의 접속 대기열 한도 때문으로, 누리집 측정 때와 같은 모양입니다. 두 실험은 부하 발생기도 달라서 공정하게 비교할 수 있는 것은 100명뿐입니다.</p>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h2>문제 해결</h2>
+          <div>
+            <article class="issue">
+              <h3>정원은 지켰는데 신청이 교착 상태 오류로 실패함</h3>
+              <dl>
+                <dt>문제</dt><dd>세 방식 모두 정원 초과는 0건이었지만, 조건부 INSERT(5회에 5건)와 낙관적 락(5회에 45건)에서 신청이 MySQL 교착 상태 오류로 실패했습니다. 자리가 남았는지와 상관없이 오류를 받은 사람이 생겼습니다.</dd>
+                <dt>원인</dt><dd>짐작하지 않으려고 SHOW ENGINE INNODB STATUS의 마지막 교착 상태 기록을 직접 읽었습니다. 두 방식 모두 두 거래가 같은 곳에 공유 잠금을 잡은 채, 서로 배타 잠금을 기다리고 있었습니다. 조건부 INSERT는 신청 테이블의 유일 색인에서, 낙관적 락은 외래 키 확인 때문에 과정 줄에서 그랬습니다.</dd>
+                <dt>해결</dt><dd>MySQL 문서가 권하는 대로, 교착 상태와 낙관적 락 충돌이 나면 처음부터 다시 세도록 재시도를 넣었습니다.</dd>
+                <dt>결과</dt><dd>세 방식 모두 15회 정원 초과 0건, 기타 오류 0건입니다.</dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h2>결정과 이유</h2>
+          <div>
+            <ul class="points">
+              <li>API에는 비관적 락을 썼습니다. 측정에서 재시도와 교착 상태가 한 번도 없어 결과를 예측하기 쉽고, 잠그는 범위가 과정 한 줄이기 때문입니다.</li>
+              <li>누리집에서 쓴 조건부 INSERT가 SQLite에서 문제없던 것은 SQLite가 쓰기를 한 번에 하나만 하기 때문입니다. MySQL은 줄 단위로 잠가 더 많이 처리하는 대신 잠금 순서가 엇갈릴 수 있었습니다.</li>
+              <li>테스트는 H2 같은 대용 DB가 아니라 Testcontainers로 띄운 실제 MySQL 8.4에서 돌립니다. 잠금 동작이 DB마다 달라서입니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h2>아직 못 한 것</h2>
+          <div>
+            <p>100명에서 누리집보다 약 10배 느린 이유는 아직 가설입니다. 비관적 락은 정원이 이미 찬 뒤에도 남은 70명이 잠금 앞에 줄을 서서 한 명씩 "정원이 찼다"를 확인받습니다. 누리집은 같은 문제를 "정원이 찼으면 잠그지 않고 읽기만으로 바로 거절"해서 풀었고, 다음 단계에서 같은 방법을 적용해 다시 잴 계획입니다.</p>
+            <p>로그인이 없어 요청에 담긴 교육생 번호를 그대로 믿습니다. 화면과 관리자 기능도 범위 밖입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap pager" aria-label="다른 프로젝트">
+      <a class="prev" href="../../projects/woosong-site.html"><small>이전 프로젝트</small><b>우송대학교 RISE U-늘봄 강사 양성 누리집</b></a>
+      <a class="next" href="../../projects/scheduler.html"><small>다음 프로젝트</small><b>연구소 업무 스케줄러</b></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 박성주. 글꼴 Pretendard(SIL OFL), 아이콘 Devicon과 Phosphor(MIT)</div>
+  </footer>
+</body>
+</html>
