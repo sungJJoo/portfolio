@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- 박성주 포트폴리오 v28. 들어가는 표지(가운데서 열림)와 작업물 중심 벤토, 일하는 방식, CMS 이야기, 수강 신청 실험 장치, 전체 이력을 한 페이지에 담은 판 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박성주 포트폴리오</title>
+<meta name="description" content="요구사항을 듣는 일부터 개발, 운영, 운영 뒤 점검까지 맡아 온 웹 개발자 박성주의 포트폴리오">
+<link rel="icon" href="../assets/favicon.svg">
+<script>document.documentElement.className='js'+(location.hash.length>1?'':' gate')</script>
+<style>
+@font-face{font-family:"Paperlogy";font-weight:800;font-display:swap;src:url(../assets/fonts/paperlogy/Paperlogy-8ExtraBold.woff2) format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:900;font-display:swap;src:url(../assets/fonts/paperlogy/Paperlogy-9Black.woff2) format("woff2")}
+@font-face{font-family:"SUIT Variable";font-weight:100 900;font-display:swap;src:url(../assets/fonts/suit/SUIT-Variable.woff2) format("woff2-variations"),url(../assets/fonts/suit/SUIT-Variable.woff2) format("woff2")}
+:root{--bg:#121317;--card:#1c1d24;--ink:#f2f2f4;--line:#34363f;--acc:#ff6b3d;--on:#121317;--e:cubic-bezier(.76,0,.24,1);--t:1.15s}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"SUIT Variable",sans-serif;font-size:19px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ph{width:1.2em;height:1.2em;fill:currentColor;flex:none}
+h1,h2,h3{font-family:"Paperlogy",sans-serif;letter-spacing:-.035em;line-height:1.14}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+section{padding:clamp(72px,10vw,128px) 0}
+h2.sec{font-weight:900;font-size:clamp(36px,4.8vw,64px);margin-bottom:clamp(28px,4vw,48px)}
+.chip{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.chip img{width:21px;height:21px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:inherit;font-weight:800;font-size:18px;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{cursor:wait;opacity:.6}
+.btn.pri{background:var(--acc);color:var(--on)}
+.btn.sec{border:2px solid var(--ink);background:none;color:var(--ink)}
+.iconbtn{display:inline-grid;place-items:center;width:48px;height:48px;border:2px solid var(--line);border-radius:99px;font-size:20px}
+.ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:var(--acc);color:var(--on);font-size:22px}
+
+/* 표지: 들어가기를 누르면 가운데서 양옆으로 갈라지며 열리고, 뒤의 본문이 앞으로 다가온다 */
+.cover{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--bg);display:grid;align-items:center;
+  clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%);
+  transition:clip-path var(--t) var(--e),visibility 0s var(--t)}
+.gate .cover{transition:clip-path var(--t) var(--e)}
+.js:not(.gate) .cover{visibility:hidden;pointer-events:none;clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%)}
+.cover .in{position:relative;z-index:1;width:100%;padding-top:48px;padding-bottom:64px;transition:transform var(--t) var(--e)}
+.js:not(.gate) .cover .in{transform:scale(1.08)}
+.cover .in>div{max-width:780px}
+.cover .fx{position:absolute;inset:0;background:var(--acc);clip-path:polygon(80% 0,100% 0,100% 100%,70% 100%)}
+.cover .hi{color:var(--acc);font-weight:800;font-size:22px}
+.cover h1{font-weight:900;font-size:clamp(40px,4.7vw,60px);margin-top:12px}
+.cover h1 em{font-style:normal;color:var(--acc)}
+.who{display:grid;gap:18px;margin-top:36px;list-style:none}
+.who li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+.who .dt{font-weight:800;color:var(--acc);font-size:17px}
+.who .dd{font-size:20px}
+.who b{font-weight:800}
+.info{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;list-style:none}
+.info li{display:flex;align-items:center;gap:8px;padding:8px 16px;border:2px solid var(--line);border-radius:99px;font-size:16px;font-weight:700;background:var(--bg)}
+.info .ph{color:var(--acc)}
+.cover .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.cover .btn.pri{min-height:60px;padding:0 32px;font-size:20px}
+.gate .cover .up{animation:up .9s var(--e) backwards;animation-delay:calc(var(--i)*110ms + 150ms)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+#site{transform-origin:50% 40vh;transition:transform var(--t) var(--e),opacity var(--t) var(--e)}
+.gate #site{transform:scale(.92);opacity:0}
+.gate body{overflow:hidden}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;flex-wrap:wrap}
+.top .logo{font-family:"Paperlogy";font-weight:800;font-size:24px;display:flex;align-items:center;gap:10px}
+.top .logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--on);font-style:normal;font-size:20px}
+.top nav{display:flex;align-items:center;gap:22px;font-weight:700}
+.top .acts{display:flex;gap:10px}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .media{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:2px solid var(--line);background:var(--bg)}
+.card .body{display:grid;gap:8px;padding:22px 24px 24px;flex:1;align-content:start}
+.card .meta{font-size:16px;font-weight:800;color:var(--acc)}
+.card h3{font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.3;padding-right:44px}
+.card .r{font-weight:600}
+.card .icons{display:flex;gap:8px;margin-top:8px}
+.card .go{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;background:var(--acc);color:var(--on);font-size:18px}
+.card .big{font-family:"Paperlogy";font-weight:900;font-size:clamp(64px,8vw,120px);line-height:1;color:var(--acc);letter-spacing:-.04em}
+.card.solid{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.card.solid .meta,.card.solid .big{color:var(--on)}
+.card.solid .go{background:var(--on);color:var(--acc)}
+.card .art{display:grid;place-items:center;aspect-ratio:16/10;border-bottom:2px solid var(--line);font-size:80px;color:var(--acc)}
+.w4{grid-column:span 4;grid-row:span 2}.w2{grid-column:span 2}.w3{grid-column:span 3}.w6{grid-column:span 6}.w2t{grid-column:span 2;grid-row:span 2}
+.card.wide{flex-direction:row}.card.wide .media{width:52%;border-bottom:0;border-right:2px solid var(--line)}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
+.flow li{position:relative;display:grid;gap:10px;align-content:start;padding:26px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50px;right:-14px;width:12px;height:2px;background:var(--acc)}
+.flow .head{display:flex;align-items:center;gap:14px}
+.flow b{font-family:"Paperlogy";font-size:28px;font-weight:800}
+.flow .lead2{font-weight:700}
+.flow .n{font-family:"Paperlogy";font-weight:900;font-size:clamp(44px,4.4vw,60px);line-height:1;color:var(--acc);margin-top:8px}
+.flow .src{font-size:16px;font-weight:800;color:var(--acc)}
+
+.story h2{font-weight:900;font-size:clamp(34px,4.4vw,60px);max-width:16em}
+.story>.wrap>p{font-weight:600;margin:20px 0 40px;max-width:40em}
+.story .row{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.shot{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.shot figcaption{padding:14px 18px;font-size:16px;font-weight:600;border-top:2px solid var(--line)}
+.ba{display:grid;gap:20px}
+.ba div{display:grid;gap:8px;padding:24px;border-radius:20px;border:2px solid var(--line);background:var(--card)}
+.ba div.after{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.ba b{font-size:17px;font-weight:800}
+.ba .n{font-family:"Paperlogy";font-weight:900;font-size:clamp(48px,5vw,72px);line-height:1}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:20px;list-style:none;margin-top:20px}
+.dec li{display:grid;grid-template-columns:52px 1fr;column-gap:18px;row-gap:6px;padding:26px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.dec .ic{grid-row:span 2}
+.dec b{font-family:"Paperlogy";font-size:24px;font-weight:800;line-height:1.3}
+.kb{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;padding:26px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.kb span{font-weight:700}.kb strong{font-family:"Paperlogy";font-weight:900;font-size:30px;color:var(--acc)}
+
+/* 실험실: 주황 띠 안에 실측 숫자와, 직접 눌러 보는 수강 신청 장치 */
+.lab{background:var(--acc);color:var(--on)}
+.lab :focus-visible{outline-color:var(--on)}
+.lab h2{font-weight:900;font-size:clamp(38px,5.4vw,76px);max-width:14em}
+.lab .lead{font-weight:600;margin:20px 0 36px;max-width:38em}
+.lab .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lab .nums div{display:grid;gap:8px;align-content:start;padding-top:18px;border-top:3px solid var(--on)}
+.lab .nums .n{font-family:"Paperlogy";font-weight:900;font-size:clamp(44px,5.4vw,76px);line-height:1;letter-spacing:-.04em}
+.lab small{display:block;margin-top:20px;font-size:16px;font-weight:700}
+.sim{margin-top:48px;padding:clamp(22px,4vw,44px);border-radius:20px;background:var(--bg);color:var(--ink)}
+.sim :focus-visible{outline-color:var(--acc)}
+.sim-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.sim h3{font-weight:900;font-size:clamp(28px,3.2vw,40px)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.steps button{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps button:disabled{cursor:wait}
+.what{margin-top:18px;font-weight:600}
+.pool{border:0;margin-top:8px;display:flex;flex-wrap:wrap;column-gap:20px;align-items:center}
+.pool legend{float:left;margin-right:4px;font-weight:700}
+.pool label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.pool input{accent-color:var(--acc);width:20px;height:20px}
+.board{display:grid;grid-template-columns:1fr 240px;gap:48px;margin-top:28px;align-items:start}
+.board>div{min-width:0}
+.lbl{font-size:16px;font-weight:700;margin:24px 0 8px}
+.board .lbl:first-child{margin-top:0}
+.seats,.over{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
+.seat{aspect-ratio:1;border-radius:6px;background:var(--line);transition:background .15s}
+.seat.on{background:var(--ink)}
+.slot{aspect-ratio:1;border-radius:6px;border:2px dashed var(--line)}
+.slot.on{background:var(--acc);border:2px solid var(--acc);animation:pop .3s var(--e)}
+.slot.e{border-radius:50%}
+.slot.e.on{background:none;border:3px solid var(--acc)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.count .big{font-family:"Paperlogy";font-weight:900;font-size:clamp(72px,8vw,112px);line-height:1;letter-spacing:-.04em}
+.count .big.bad{color:var(--acc)}
+.count p{margin-top:8px;font-weight:600}
+.time{margin-top:28px;display:grid;gap:8px}
+.time .lbl{margin:0}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-size:16px;font-weight:700}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--acc);width:0}
+.verdict{margin-top:24px;padding-top:24px;border-top:2px solid var(--line);min-height:96px}
+.verdict b{font-weight:800}
+.real{margin-top:16px}
+.real b{color:var(--acc)}
+.note{margin-top:12px;font-size:16px}
+
+.cvg{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cvg>div{padding:28px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.cvg h3{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800;margin-bottom:20px}
+.cvg h3 .ic{width:44px;height:44px;font-size:19px;border-radius:12px}
+.tl{list-style:none;display:grid;gap:16px}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:16px}
+.tl li.one{grid-template-columns:1fr;gap:4px}
+.tl time{font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.tl b{font-weight:800}
+.cvg .solid{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.cvg .solid .ic{background:var(--on);color:var(--acc)}
+.cvg .solid .big{font-family:"Paperlogy";font-weight:900;font-size:clamp(56px,6vw,84px);line-height:1;letter-spacing:-.04em;margin:8px 0 12px}
+.cvg .solid time{color:var(--on)}
+.tech-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cvg h4{font-size:18px;font-weight:800;margin-bottom:12px}
+.tech{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tech li{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:99px;font-size:16px;font-weight:700}
+.tech li:not(:has(.chip)){padding-left:12px}
+.c4{grid-column:span 4}.c2{grid-column:span 2}.c6{grid-column:span 6}
+
+.end{border-top:2px solid var(--line)}
+.end h2{font-weight:900;font-size:clamp(40px,6vw,84px)}
+.end p{font-weight:600;margin:20px 0 32px}
+.end .cta{display:flex;flex-wrap:wrap;gap:12px}
+
+@media (max-width:1000px){.flow{grid-template-columns:1fr 1fr}.flow li::after{display:none}.tech-wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.cover .fx{clip-path:polygon(0 0,100% 0,100% 40px,0 96px)}.cover .in{padding-top:120px}
+  .bento{grid-template-columns:1fr 1fr}.w4,.w6{grid-column:span 2;grid-row:auto}.w2,.w3,.w2t{grid-column:span 1;grid-row:auto}
+  .card.wide{flex-direction:column}.card.wide .media{width:100%;border-right:0;border-bottom:2px solid var(--line)}
+  .story .row,.dec,.board{grid-template-columns:1fr}.board{gap:24px}.lab .nums{grid-template-columns:1fr}.cvg>div{grid-column:span 6}}
+@media (max-width:600px){.top nav{display:none}.bento,.flow,.tech-wrap{grid-template-columns:1fr}.w2,.w3,.w2t,.w4,.w6{grid-column:span 1}
+  .tl li{grid-template-columns:1fr;gap:2px}.who li{grid-template-columns:1fr;gap:6px}.dec li{grid-template-columns:1fr}.dec .ic{grid-row:auto}
+  .seats,.over{gap:4px}.bar{grid-template-columns:100px 1fr}}
+@media (prefers-reduced-motion:reduce){:root{--t:0s}.gate .cover .up{animation:none}.card,.btn,.seat{transition:none}.slot.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="fx" aria-hidden="true"></div>
+  <div class="in wrap"><div>
+    <p class="hi up" style="--i:0">안녕하세요, 박성주입니다.</p>
+    <h1 class="up" style="--i:0">현장의 필요를 듣고,<br><em>서비스로</em> 만드는 개발자입니다.</h1>
+    <ul class="who">
+      <li class="up" style="--i:1"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="dt">어떤 사람</p><p class="dd">만들기 전에 <b>왜 필요한지 먼저 묻고</b>, 만든 뒤에도 다시 점검합니다.</p></div></li>
+      <li class="up" style="--i:2"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-briefcase"/></svg></span><div><p class="dt">지금 하는 일</p><p class="dd">폭스커넥트 AI 연구소에서 연구소 사이트와 외부 대학 의뢰 사이트를 <b>혼자 만들고 운영</b>합니다.</p></div></li>
+      <li class="up" style="--i:3"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-rocket-launch"/></svg></span><div><p class="dt">하고 싶은 일</p><p class="dd">팀의 서비스에서 <b>사용자의 필요를 정확히 구현</b>하고, 코드 리뷰로 더 단단하게 다듬고 싶습니다.</p></div></li>
+    </ul>
+    <ul class="info up" style="--i:4">
+      <li><svg class="ph" aria-hidden="true"><use href="#i-graduation-cap"/></svg>우송대학교 컴퓨터정보보안전공</li>
+      <li><svg class="ph" aria-hidden="true"><use href="#i-briefcase"/></svg>경력 1년 3개월, 재직 중</li>
+      <li><svg class="ph" aria-hidden="true"><use href="#i-envelope-simple"/></svg>shim.never60@gmail.com</li>
+      <li><svg class="ph" aria-hidden="true"><use href="#i-github-logo"/></svg>github.com/sungJJoo</li>
+    </ul>
+    <div class="cta up" style="--i:5">
+      <a class="btn pri" id="enter" href="#projects"><svg class="ph" aria-hidden="true"><use href="#i-door-open"/></svg>들어가기</a>
+      <a class="btn sec" href="mailto:shim.never60@gmail.com"><svg class="ph" aria-hidden="true"><use href="#i-envelope-simple"/></svg>이메일 보내기</a>
+    </div>
+  </div></div>
+</div>
+
+<div id="site">
+<div class="wrap">
+  <header class="top">
+    <a class="logo" id="home" href="./" aria-label="표지로"><i>성</i>박성주</a>
+    <nav aria-label="구역"><a href="#projects">프로젝트</a><a href="#way">일하는 방식</a><a href="#lab">실험실</a><a href="#cv">이력</a></nav>
+    <div class="acts">
+      <a class="iconbtn" href="https://github.com/sungJJoo" aria-label="GitHub"><svg class="ph" aria-hidden="true"><use href="#i-github-logo"/></svg></a>
+      <a class="btn pri" href="mailto:shim.never60@gmail.com"><svg class="ph" aria-hidden="true"><use href="#i-envelope-simple"/></svg>이메일 보내기</a>
+    </div>
+  </header>
+
+  <section id="projects" style="padding-top:clamp(40px,6vw,72px)">
+    <h2 class="sec">만든 것 8개</h2>
+    <div class="bento"><a class="card w4" href="../projects/fox-ai-lab.html"><img class="media" src="../assets/video/fox-site.webp" alt="FOX AI 연구소 공식 사이트 첫 화면" loading="lazy"><div class="body"><p class="meta">2026 사내 개발</p><h3>FOX AI 연구소 공식 사이트와 관리자 CMS</h3><p class="r">첫 주 수정 12건이 코드 수정과 업로드 없이 반영</p><div class="icons"><span class="chip"><img src="../assets/icons/javascript.svg" alt="JavaScript"></span><span class="chip"><img src="../assets/icons/google.svg" alt="Apps Script"></span><span class="chip"><img src="../assets/icons/github.svg" alt="GitHub Pages"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card solid w2t" href="../projects/woosong-site.html"><div class="body"><p class="meta">2026 외부 의뢰</p><p class="big">0건</p><p class="r">1만 명이 동시에 신청해도 정원 초과</p><h3>우송대학교 RISE U-늘봄 강사 양성 누리집</h3><div class="icons"><span class="chip"><img src="../assets/icons/nextjs.svg" alt="Next.js"></span><span class="chip"><img src="../assets/icons/typescript.svg" alt="TypeScript"></span><span class="chip"><img src="../assets/icons/sqlite.svg" alt="SQLite"></span><span class="chip"><img src="../assets/icons/githubactions.svg" alt="GitHub Actions"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card w2" href="../v26/projects/course-enroll-spring.html"><div class="body"><p class="meta">2026 개인 프로젝트</p><p class="big">3가지</p><p class="r">잠금 방식을 k6 부하 테스트로 비교</p><h3>수강 신청 API, Spring Boot로 다시 만들기</h3><div class="icons"><span class="chip"><img src="../assets/icons/java.svg" alt="Java"></span><span class="chip"><img src="../assets/icons/spring.svg" alt="Spring Boot"></span><span class="chip"><img src="../assets/icons/mysql.svg" alt="MySQL"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card w2" href="../projects/smartvision.html"><img class="media" src="../assets/img/smartvision-demo.webp" alt="라즈베리파이에서 객체 인식과 QR 인식을 실행하는 화면" loading="lazy"><div class="body"><p class="meta">2025 졸업 작품</p><h3>SmartVision 시각장애인 보조 기기</h3><p class="r">캡스톤디자인 졸업 작품 2위, 학점 A+</p><div class="icons"><span class="chip"><img src="../assets/icons/python.svg" alt="Python"></span><span class="chip"><img src="../assets/icons/raspberrypi.svg" alt="Raspberry Pi"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card w2" href="../projects/scheduler.html"><img class="media" src="../assets/video/scheduler.webp" alt="연구소 업무 스케줄러 화면" loading="lazy"><div class="body"><p class="meta">2026 사내 도구</p><h3>연구소 업무 스케줄러</h3><p class="r">담당표와 근무일정을 한 화면으로, 팀원 3명이 사용</p><div class="icons"><span class="chip"><img src="../assets/icons/javascript.svg" alt="JavaScript"></span><span class="chip"><img src="../assets/icons/google.svg" alt="Apps Script"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card w3" href="../projects/plantify.html"><img class="media" src="../assets/img/plantify-web.webp" alt="센서 값과 카메라 영상을 보여 주는 Plantify 웹 페이지" loading="lazy"><div class="body"><p class="meta">2024 팀 프로젝트</p><h3>Plantify 스마트 화분</h3><p class="r">우송대학교 반도체 경진대회 은상</p><div class="icons"><span class="chip"><img src="../assets/icons/arduino.svg" alt="Arduino"></span><span class="chip"><img src="../assets/icons/cplusplus.svg" alt="C++"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card w3" href="../projects/face-removal.html"><div class="art"><svg class="ph" aria-hidden="true"><use href="#i-user-minus"/></svg></div><div class="body"><p class="meta">2024 팀 프로젝트</p><h3>영상 속 특정 인물 제거 프로그램</h3><p class="r">영상에서 고른 한 명만 지우고 배경을 채움</p><div class="icons"><span class="chip"><img src="../assets/icons/python.svg" alt="Python"></span><span class="chip"><img src="../assets/icons/flask.svg" alt="Flask"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a><a class="card wide w6" href="../projects/bank-manager.html"><img class="media" src="../assets/video/bank.webp" alt="C언어 은행 관리 프로그램 실행 화면" loading="lazy"><div class="body"><p class="meta">2024 팀 프로젝트</p><h3>C언어 은행 관리 프로그램</h3><p class="r">첨단산업인재양성 경진대회 장려상. 외부 라이브러리 없이 3주 만에 회원가입부터 송금까지</p><div class="icons"><span class="chip"><img src="../assets/icons/c.svg" alt="C"></span></div></div><span class="go"><svg class="ph" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a></div>
+  </section>
+
+  <section id="way" style="padding-top:0">
+    <h2 class="sec">질문에서 운영까지,<br>이 순서로 일합니다.</h2>
+    <ol class="flow"><li><div class="head"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-chat-circle-dots"/></svg></span><b>질문</b></div><p class="lead2">만들기 전에 왜 필요한지 묻습니다.</p><p class="n">4단계</p><p>공지 한 줄을 고칠 때 거치던 단계입니다. 직원 요청, 제 코드 수정, 본사 업로드 요청, 반영.</p><p class="src">FOX AI 연구소 사이트</p></li><li><div class="head"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-tree-structure"/></svg></span><b>설계</b></div><p class="lead2">기능명세로 구조부터 세웁니다.</p><p class="n">0건</p><p>정원 30석에 1만 명이 동시에 신청해도, 정원을 넘겨 접수된 신청은 없었습니다.</p><p class="src">우송대 강사 양성 누리집</p></li><li><div class="head"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>구현</b></div><p class="lead2">막히면 원인을 찾아 끝까지 돌아가게 합니다.</p><p class="n">12종</p><p>보드에서 인식해 방향과 함께 음성으로 알려 주는 장애물입니다. 졸업 작품 2위.</p><p class="src">SmartVision 보조 기기</p></li><li><div class="head"><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg></span><b>운영</b></div><p class="lead2">만든 뒤에도 직접 운영합니다.</p><p class="n">1~2분</p><p>직원이 관리자 화면에서 저장한 뒤 사이트에 반영되기까지 걸리는 시간입니다.</p><p class="src">FOX 관리자 CMS</p></li></ol>
+  </section>
+</div>
+
+<section class="story" id="fox" style="padding-top:0">
+  <div class="wrap">
+    <h2>공지 한 줄을 고치는 데<br>개발자와 본사가 필요했습니다.</h2>
+    <p>그래서 직원이 직접 고치는 관리자 CMS를 만들었습니다. 기획, 디자인, 개발, 운영을 혼자 맡았고 2026년 6월부터 운영 중입니다.</p>
+    <div class="row">
+      <figure class="shot">
+        <video class="inview" muted loop playsinline preload="none" poster="../assets/video/fox-cms.webp" width="1280" height="800" aria-label="관리자 CMS에서 공지를 쓰고 저장하는 화면"><source src="../assets/video/fox-cms.mp4" type="video/mp4"></video>
+        <figcaption>직원이 공지를 쓰고 저장하면 사이트에 반영되는 과정 (예시 데이터)</figcaption>
+      </figure>
+      <div class="ba">
+        <div><b>전에는</b><span class="n">4단계</span><p>직원이 요청하면 제가 코드를 고치고, 다시 본사에 서버 업로드를 요청해야 반영됐습니다.</p></div>
+        <div class="after"><b>지금은</b><span class="n">12건</span><p>직원이 저장하면 1~2분 안에 반영됩니다. 도입 첫 주에 저를 거치지 않고 올라간 수정입니다.</p></div>
+      </div>
+    </div>
+    <ul class="dec"><li><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-cloud-slash"/></svg></span><b>서버 없이 만들었습니다</b><p>본사 서버를 관리할 사람이 없었습니다. 바뀌는 내용만 JSON으로 빼서 GitHub Pages에 두고, 토큰은 Apps Script 안에 숨겼습니다.</p></li><li><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-shield-check"/></svg></span><b>서로 덮어쓰지 않습니다</b><p>여러 직원이 동시에 고쳐도 먼저 저장된 내용이 사라지지 않도록, 저장 직전에 버전을 비교합니다.</p></li><li><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-chats"/></svg></span><b>쓰는 사람 말을 듣고 고쳤습니다</b><p>도입 뒤 직원 요청을 받아 변경 이력과 되돌리기를 넣었습니다.</p></li><li><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-device-mobile"/></svg></span><b>휴대폰에서 무겁다는 말을 듣고</b><p>사진을 WebP 세 크기로 만들어 화면에 맞는 것만 받게 하고, 글꼴에는 자주 쓰는 한글 2,350자만 남겼습니다.</p></li></ul>
+    <div class="kb"><span>페이지 용량 <strong>1,766KB → 578KB</strong></span><span>웹폰트 <strong>1,211KB → 222KB</strong></span><span>모바일 이미지 전송량 <strong>87% 절감</strong></span></div>
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap">
+    <h2>정원 30석에 1만 명이 동시에 몰리면?</h2>
+    <p class="lead">외부 대학의 수강 신청 사이트를 점검표를 모두 통과한 상태로 완성했습니다. 그런데 신청이 한꺼번에 몰리는 상황은 점검표에 없었습니다. 완성한 뒤 100명, 1,000명, 1만 명을 동시에 보내 다시 깨뜨려 봤습니다.</p>
+    <div class="nums">
+      <div><span class="n">0건</span><span>모든 측정에서 정원 초과</span></div>
+      <div><span class="n">12,682건</span><span>정원이 찬 뒤 초당 신청 처리량 (전 4,075건)</span></div>
+      <div><span class="n">85건</span><span>초당 로그인 처리량 (전 12건)</span></div>
+    </div>
+    <small>로컬 테스트 환경 기준. 서버와 부하 발생기를 같은 PC에서 돌렸습니다.</small>
+
+    <div class="sim" id="sim">
+      <div class="sim-top">
+        <h3>직접 깨뜨려 보세요</h3>
+        <button class="btn pri" id="run" type="button"><svg class="ph" aria-hidden="true"><use href="#i-flask"/></svg>100명 동시 신청</button>
+      </div>
+      <div class="steps" id="steps" role="group" aria-label="단계"><button type="button" data-m="1" aria-pressed="true">1 보호 없음</button><button type="button" data-m="2" aria-pressed="false">2 한 문장</button><button type="button" data-m="3" aria-pressed="false">3 MySQL로</button><button type="button" data-m="4" aria-pressed="false">4 비관적 락</button><button type="button" data-m="5" aria-pressed="false">5 바로 거절</button></div>
+      <p class="what" id="what"></p>
+      <fieldset class="pool" id="pool"><legend>동시에 처리하는 DB 연결</legend>
+        <label><input type="radio" name="k" value="5"> 5개</label>
+        <label><input type="radio" name="k" value="10" checked> 10개</label>
+        <label><input type="radio" name="k" value="20"> 20개</label>
+      </fieldset>
+      <div class="board">
+        <div>
+          <p class="lbl">정원 30석</p><div class="seats" id="seats"></div>
+          <p class="lbl">정원을 넘겨 접수된 신청</p><div class="over" id="over"></div>
+          <p class="lbl">자리가 남았는데 오류로 실패한 신청</p><div class="over" id="errs"></div>
+        </div>
+        <div class="count">
+          <p class="big" id="accepted">0</p>
+          <p>접수 (정원 30)</p>
+          <p>초과 접수 <b id="overN">0</b>건<br>오류 <b id="errN">0</b>건<br>거부 <b id="rejected">0</b>건</p>
+        </div>
+      </div>
+      <div class="time">
+        <p class="lbl">100건이 모두 끝날 때까지 (4·5단계를 누르면 같은 조건으로 비교)</p>
+        <div class="bar"><span>4 비관적 락</span><i id="t4"></i></div>
+        <div class="bar"><span>5 바로 거절</span><i id="t5"></i></div>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <p class="real" id="real"></p>
+      <p class="note">실제 서버 코드가 아니라 문제의 원리를 보여 주는 시뮬레이션입니다. 시간은 실제 ms가 아니고, 실제로 잰 값은 단계마다 따로 적었습니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="cv">
+    <h2 class="sec">이력</h2>
+    <div class="cvg">
+      <div class="c4"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-briefcase"/></svg></span>경력 1년 3개월</h3><ul class="tl"><li><time>2025.12 ~ 현재</time><div><b>폭스커넥트 AI 연구소 연구원</b><p>웹 개발, 업무 자동화, 교육 과정 기획과 출강</p></div></li><li><time>2025.09 ~ 12</time><div><b>폭스에듀 AI 연구소 인턴</b><p>학교 연계 현장실습 뒤 정규직 전환</p></div></li></ul></div>
+      <div class="c2 solid"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-game-controller"/></svg></span>기타 경험</h3><p class="big">50~80명</p><ul class="tl"><li class="one"><time>2018.03 ~ 2020.01</time><div><b>Minecraft 서버 총관리자</b><p>동시 접속 50~80명 서버 운영, 컴퓨터 전공을 고른 계기</p></div></li></ul></div>
+      <div class="c2"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>학력</h3><ul class="tl"><li class="one"><time>2022.03 ~ 2026.02</time><div><b>우송대학교 컴퓨터정보보안전공</b><p>부전공 비즈니스창업융합, 졸업</p></div></li></ul></div>
+      <div class="c4"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-trophy"/></svg></span>수상 5회</h3><ul class="tl"><li><time>2025</time><div><b>캡스톤디자인 졸업 작품 2위</b><p>우송대학교. SmartVision 시각장애인 보조 기기, 팀장, 2명, 과목 학점 A+</p></div></li><li><time>2024</time><div><b>우송대학교 반도체 경진대회 은상</b><p>우송대학교. Plantify 스마트 화분, 팀장, 3명</p></div></li><li><time>2024</time><div><b>첨단산업인재양성 경진대회 장려상</b><p>우송대학교. C언어 은행 관리 프로그램, 팀장, 3명</p></div></li><li><time>2024</time><div><b>Codyssey 비교과 성과발표회 독행상</b><p>이노베이션 아카데미. 동료 학습과 평가 중심의 C언어 PBL 과정</p></div></li><li><time>2022</time><div><b>1인 앱 개발 대회 모범상</b><p>우송대학교. 앱 인벤터로 만든 편의 기능 앱, 1인 개발, 상금 50만 원</p></div></li></ul></div>
+      <div class="c6"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-books"/></svg></span>교육</h3><ul class="tl"><li><time>2024.09 ~ 12</time><div><b>Codyssey C언어 PBL</b><p>이노베이션 아카데미, 약 13주</p></div></li><li><time>2024.09 ~ 12</time><div><b>첨단산업인재양성 부트캠프 반도체 SW분야</b><p>우송대학교 특별학과, 중급 마이크로디그리</p></div></li><li><time>2024.03 ~ 09</time><div><b>비트 Windows Developer 고급과정 39기</b><p>비트교육센터, 6개월</p></div></li><li><time>2023.09 ~ 12</time><div><b>비트 단기 과정 (C, C++, Java)</b><p>비트교육센터</p></div></li><li><time>2022.07 ~ 2025.06</time><div><b>바이오헬스 마이크로디그리</b><p>바이오헬스 혁신융합대학사업단, 8과목</p></div></li></ul></div>
+      <div class="c6"><h3><span class="ic"><svg class="ph" aria-hidden="true"><use href="#i-code"/></svg></span>기술</h3><div class="tech-wrap"><div><h4>실무에서 운영</h4><ul class="tech"><li><span class="chip"><img src="../assets/icons/javascript.svg" alt=""></span>JavaScript</li><li><span class="chip"><img src="../assets/icons/html5.svg" alt=""></span>HTML</li><li><span class="chip"><img src="../assets/icons/css3.svg" alt=""></span>CSS</li><li><span class="chip"><img src="../assets/icons/google.svg" alt=""></span>Google Apps Script</li><li><span class="chip"><img src="../assets/icons/github.svg" alt=""></span>GitHub API, Pages</li><li><span class="chip"><img src="../assets/icons/git.svg" alt=""></span>Git</li></ul></div><div><h4>프로젝트에서 구현</h4><ul class="tech"><li><span class="chip"><img src="../assets/icons/typescript.svg" alt=""></span>TypeScript</li><li><span class="chip"><img src="../assets/icons/nextjs.svg" alt=""></span>Next.js</li><li><span class="chip"><img src="../assets/icons/react.svg" alt=""></span>React</li><li><span class="chip"><img src="../assets/icons/nodejs.svg" alt=""></span>Node.js</li><li><span class="chip"><img src="../assets/icons/express.svg" alt=""></span>Express</li><li><span class="chip"><img src="../assets/icons/sqlite.svg" alt=""></span>SQLite</li><li><span class="chip"><img src="../assets/icons/jest.svg" alt=""></span>Jest</li><li><span class="chip"><img src="../assets/icons/githubactions.svg" alt=""></span>GitHub Actions</li></ul></div><div><h4>AI와 임베디드</h4><ul class="tech"><li><span class="chip"><img src="../assets/icons/python.svg" alt=""></span>Python</li><li><span class="chip"><img src="../assets/icons/flask.svg" alt=""></span>Flask</li><li><span class="chip"><img src="../assets/icons/opencv.svg" alt=""></span>OpenCV</li><li>YOLOv8</li><li><span class="chip"><img src="../assets/icons/raspberrypi.svg" alt=""></span>Raspberry Pi</li><li><span class="chip"><img src="../assets/icons/arduino.svg" alt=""></span>Arduino</li><li><span class="chip"><img src="../assets/icons/c.svg" alt=""></span>C</li><li><span class="chip"><img src="../assets/icons/cplusplus.svg" alt=""></span>C++</li></ul></div><div><h4>배운 것, 배우는 것</h4><ul class="tech"><li><span class="chip"><img src="../assets/icons/java.svg" alt=""></span>Java</li><li><span class="chip"><img src="../assets/icons/spring.svg" alt=""></span>Spring Boot</li><li><span class="chip"><img src="../assets/icons/mysql.svg" alt=""></span>MySQL</li><li><span class="chip"><img src="../assets/icons/csharp.svg" alt=""></span>C#</li><li><span class="chip"><img src="../assets/icons/dotnet.svg" alt=""></span>.NET</li></ul></div></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <h2>왜 필요한지 먼저 묻고,<br>만든 뒤에도 책임지겠습니다.</h2>
+    <p>끝까지 봐 주셔서 감사합니다. 서울, 경기, 대전에서 일할 수 있습니다.</p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:shim.never60@gmail.com"><svg class="ph" aria-hidden="true"><use href="#i-envelope-simple"/></svg>이메일 보내기</a>
+      <a class="btn sec" href="https://github.com/sungJJoo"><svg class="ph" aria-hidden="true"><use href="#i-github-logo"/></svg>GitHub</a>
+      <a class="btn sec" href="../brief/"><svg class="ph" aria-hidden="true"><use href="#i-file-text"/></svg>한 장 요약</a>
+    </div>
+  </div>
+</section>
+</div>
+<!-- 아이콘: Phosphor Icons Bold (MIT, phosphoricons.com) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-user" viewBox="0 0 256 256"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></symbol><symbol id="i-briefcase" viewBox="0 0 256 256"><path d="M100,100a12,12,0,0,1,12-12h32a12,12,0,0,1,0,24H112A12,12,0,0,1,100,100ZM236,68V196a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V68A20,20,0,0,1,40,48H76V40a28,28,0,0,1,28-28h48a28,28,0,0,1,28,28v8h36A20,20,0,0,1,236,68ZM100,48h56V40a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4ZM44,72v35.23A180.06,180.06,0,0,0,128,128a180,180,0,0,0,84-20.78V72ZM212,192V133.94A204.27,204.27,0,0,1,128,152a204.21,204.21,0,0,1-84-18.06V192Z"/></symbol><symbol id="i-rocket-launch" viewBox="0 0 256 256"><path d="M227.85,46.89a20,20,0,0,0-18.74-18.74c-13.13-.77-46.65.42-74.48,28.24L131,60H74.36a19.83,19.83,0,0,0-14.14,5.86L25.87,100.19a20,20,0,0,0,11.35,33.95l37.14,5.18,42.32,42.32,5.19,37.18A19.88,19.88,0,0,0,135.34,235a20.13,20.13,0,0,0,6.37,1,19.9,19.9,0,0,0,14.1-5.87l34.34-34.35A19.85,19.85,0,0,0,196,181.64V125l3.6-3.59C227.43,93.54,228.62,60,227.85,46.89ZM76,84h31L75.75,115.28l-27.23-3.8ZM151.6,73.37A72.27,72.27,0,0,1,204,52a72.17,72.17,0,0,1-21.38,52.41L128,159,97,128ZM172,180l-27.49,27.49-3.8-27.23L172,149Zm-72,22c-8.71,11.85-26.19,26-60,26a12,12,0,0,1-12-12c0-33.84,14.12-51.32,26-60A12,12,0,1,1,68.18,175.3C62.3,179.63,55.51,187.8,53,203c15.21-2.51,23.37-9.3,27.7-15.18A12,12,0,1,1,100,202Z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 256 256"><path d="M249.8,85.49l-116-64a12,12,0,0,0-11.6,0l-116,64a12,12,0,0,0,0,21l21.8,12v47.76a19.89,19.89,0,0,0,5.09,13.32C46.63,194.7,77,220,128,220a136.88,136.88,0,0,0,40-5.75V240a12,12,0,0,0,24,0V204.12a119.53,119.53,0,0,0,30.91-24.51A19.89,19.89,0,0,0,228,166.29V118.53l21.8-12a12,12,0,0,0,0-21ZM128,45.71,219.16,96,186,114.3a1.88,1.88,0,0,1-.18-.12l-52-28.69a12,12,0,0,0-11.6,21l39,21.49L128,146.3,36.84,96ZM128,196c-40.42,0-64.65-19.07-76-31.27v-33l70.2,38.74a12,12,0,0,0,11.6,0L168,151.64v37.23A110.46,110.46,0,0,1,128,196Zm76-31.27a93.21,93.21,0,0,1-12,10.81V138.39l12-6.62Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM193.15,68,128,127.72,62.85,68ZM44,188V83.28l75.89,69.57a12,12,0,0,0,16.22,0L212,83.28V188Z"/></symbol><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"/></symbol><symbol id="i-door-open" viewBox="0 0 256 256"><path d="M232,212H212V40a20,20,0,0,0-20-20H64A20,20,0,0,0,44,40V212H24a12,12,0,0,0,0,24H232a12,12,0,0,0,0-24Zm-44,0H172V44h16ZM68,44h80V212H68Zm68,84a16,16,0,1,1-16-16A16,16,0,0,1,136,128Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol><symbol id="i-user-minus" viewBox="0 0 256 256"><path d="M256,136a12,12,0,0,1-12,12H204a12,12,0,0,1,0-24h40A12,12,0,0,1,256,136Zm-54.81,56.28a12,12,0,1,1-18.38,15.44C169.12,191.42,145,172,108,172c-28.89,0-55.46,12.68-74.81,35.72a12,12,0,0,1-18.38-15.44A124.08,124.08,0,0,1,63.5,156.53a72,72,0,1,1,89,0A124,124,0,0,1,201.19,192.28ZM108,148a48,48,0,1,0-48-48A48.05,48.05,0,0,0,108,148Z"/></symbol><symbol id="i-chat-circle-dots" viewBox="0 0 256 256"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></symbol><symbol id="i-tree-structure" viewBox="0 0 256 256"><path d="M160,116h48a20,20,0,0,0,20-20V48a20,20,0,0,0-20-20H160a20,20,0,0,0-20,20V60H128a28,28,0,0,0-28,28v28H76v-4A20,20,0,0,0,56,92H24A20,20,0,0,0,4,112v32a20,20,0,0,0,20,20H56a20,20,0,0,0,20-20v-4h24v28a28,28,0,0,0,28,28h12v12a20,20,0,0,0,20,20h48a20,20,0,0,0,20-20V160a20,20,0,0,0-20-20H160a20,20,0,0,0-20,20v12H128a4,4,0,0,1-4-4V88a4,4,0,0,1,4-4h12V96A20,20,0,0,0,160,116ZM52,140H28V116H52Zm112,24h40v40H164Zm0-112h40V92H164Z"/></symbol><symbol id="i-wrench" viewBox="0 0 256 256"><path d="M230.47,67.5a12,12,0,0,0-19.26-4.32L172.43,99l-12.68-2.72L157,83.57l35.79-38.78a12,12,0,0,0-4.32-19.26A76.07,76.07,0,0,0,88.41,121.64L30.92,174.18a4.68,4.68,0,0,0-.39.38,36,36,0,0,0,50.91,50.91l.38-.39,52.54-57.49A76.05,76.05,0,0,0,230.47,67.5ZM160,148a51.5,51.5,0,0,1-23.35-5.52,12,12,0,0,0-14.26,2.62L64.31,208.66a12,12,0,0,1-17-17l63.55-58.07a12,12,0,0,0,2.62-14.26A51.5,51.5,0,0,1,108,96a52.06,52.06,0,0,1,52-52h.89L135.17,71.87a12,12,0,0,0-2.91,10.65l5.66,26.35a12,12,0,0,0,9.21,9.21l26.35,5.66a12,12,0,0,0,10.65-2.91L212,95.12c0,.3,0,.59,0,.89A52.06,52.06,0,0,1,160,148Z"/></symbol><symbol id="i-arrows-clockwise" viewBox="0 0 256 256"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></symbol><symbol id="i-cloud-slash" viewBox="0 0 256 256"><path d="M56.88,31.93A12,12,0,1,0,39.12,48.07L71.79,84A68,68,0,0,0,72,220h88a91.26,91.26,0,0,0,30.66-5.24l8.46,9.31a12,12,0,0,0,17.76-16.14ZM160,196H72a44,44,0,0,1-1.8-87.95A91.91,91.91,0,0,0,68,128a12,12,0,0,0,24,0,68.22,68.22,0,0,1,2.66-18.84l77.88,85.67A68.67,68.67,0,0,1,160,196Zm92-68a91.32,91.32,0,0,1-17.53,54,12,12,0,1,1-19.41-14.11,68,68,0,0,0-89.57-98.53,12,12,0,0,1-12.2-20.66A92,92,0,0,1,252,128Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></symbol><symbol id="i-chats" viewBox="0 0 256 256"><path d="M216,76H188V48a20,20,0,0,0-20-20H40A20,20,0,0,0,20,48V176a12,12,0,0,0,19.54,9.33l28.46-23V184a20,20,0,0,0,20,20h92.17l36.29,29.33A12,12,0,0,0,236,224V96A20,20,0,0,0,216,76ZM44,150.87V52H164v80H71.58A12,12,0,0,0,64,134.67Zm168,48-20-16.2a12,12,0,0,0-7.54-2.67H92V156h76a20,20,0,0,0,20-20V100h24Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256"><path d="M176,12H80A28,28,0,0,0,52,40V216a28,28,0,0,0,28,28h96a28,28,0,0,0,28-28V40A28,28,0,0,0,176,12ZM76,76H180V180H76Zm4-40h96a4,4,0,0,1,4,4V52H76V40A4,4,0,0,1,80,36Zm96,184H80a4,4,0,0,1-4-4V204H180v12A4,4,0,0,1,176,220Z"/></symbol><symbol id="i-flask" viewBox="0 0 256 256"><path d="M225.15,197.71,164,95.81V44h4a12,12,0,0,0,0-24H88a12,12,0,0,0,0,24h4V95.81L30.85,197.71A20,20,0,0,0,48,228H208a20,20,0,0,0,17.15-30.29ZM140,44V99.14a12,12,0,0,0,1.71,6.17l35.13,58.54c-10.79.86-25.15-1.31-43.42-10.56-14-7.08-27.46-11.33-40.27-12.76l21.14-35.22A12,12,0,0,0,116,99.14V44ZM55.06,204,79,164.19c13-1.11,27.62,2.42,43.62,10.52,19.61,9.92,36.25,13.31,49.85,13.31A75.44,75.44,0,0,0,190.11,186l10.83,18Z"/></symbol><symbol id="i-game-controller" viewBox="0 0 256 256"><path d="M176,116H152a12,12,0,0,1,0-24h24a12,12,0,0,1,0,24ZM104,92h-4V88a12,12,0,0,0-24,0v4H72a12,12,0,0,0,0,24h4v4a12,12,0,0,0,24,0v-4h4a12,12,0,0,0,0-24ZM244.76,202.94a40,40,0,0,1-61,5.35,7,7,0,0,1-.53-.56L144.67,164H111.33L72.81,207.73c-.17.19-.35.38-.53.56A40,40,0,0,1,4.62,173.05a1.18,1.18,0,0,1,0-.2L21,88.79A63.88,63.88,0,0,1,83.88,36H172a64.08,64.08,0,0,1,62.93,52.48,1.8,1.8,0,0,1,0,.19l16.36,84.17a1.77,1.77,0,0,1,0,.2A39.74,39.74,0,0,1,244.76,202.94ZM172,140a40,40,0,0,0,0-80H83.89A39.9,39.9,0,0,0,44.62,93.06a1.55,1.55,0,0,0,0,.21l-16.34,84a16,16,0,0,0,13,18.44,16.07,16.07,0,0,0,13.86-4.21L96.9,144.07a12,12,0,0,1,9-4.07Zm55.76,37.31-7-35.95a63.84,63.84,0,0,1-44.27,22.46l24.41,27.72a16,16,0,0,0,26.85-14.23Z"/></symbol><symbol id="i-trophy" viewBox="0 0 256 256"><path d="M232,60H212V48a12,12,0,0,0-12-12H56A12,12,0,0,0,44,48V60H24A20,20,0,0,0,4,80V96a44.05,44.05,0,0,0,44,44h.77A84.18,84.18,0,0,0,116,195.15V212H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V195.11c30.94-4.51,56.53-26.2,67-55.11h1a44.05,44.05,0,0,0,44-44V80A20,20,0,0,0,232,60ZM28,96V84H44v28c0,1.21,0,2.41.09,3.61A20,20,0,0,1,28,96Zm160,15.1c0,33.33-26.71,60.65-59.54,60.9A60,60,0,0,1,68,112V60H188ZM228,96a20,20,0,0,1-16.12,19.62c.08-1.5.12-3,.12-4.52V84h16Z"/></symbol><symbol id="i-books" viewBox="0 0 256 256"><path d="M235.57,193.73,202.38,35.93a20,20,0,0,0-23.76-15.48L131.81,30.51a19.82,19.82,0,0,0-11,6.65A20,20,0,0,0,104,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20h48a20,20,0,0,0,20-20V90.25l25.62,121.82A20,20,0,0,0,169.15,228a20.27,20.27,0,0,0,4.23-.45l46.81-10.06A20.1,20.1,0,0,0,235.57,193.73ZM148.19,88.65l39-8.38,2.53,12-39,8.38Zm7.46,35.5,39-8.38,9.16,43.58-39,8.38Zm24.06-79.39,2.53,12-39,8.38-2.53-12ZM60,88h40v80H60Zm40-36V64H60V52ZM60,204V192h40v12Zm112.29-.76-2.53-12,39-8.38,2.53,12Z"/></symbol><symbol id="i-code" viewBox="0 0 256 256"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></symbol><symbol id="i-file-text" viewBox="0 0 256 256"><path d="M216.49,79.52l-56-56A12,12,0,0,0,152,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V88A12,12,0,0,0,216.49,79.52ZM160,57l23,23H160ZM60,212V44h76V92a12,12,0,0,0,12,12h48V212Zm112-80a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,132Zm0,40a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,172Z"/></symbol></svg>
+<script>
+// 시드 고정 난수 (같은 시드면 같은 결과)
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+// 신청 100건이 거의 동시에 들어오고, DB 연결 k개를 차례로 받아 처리된다. 시간 단위는 시뮬레이션용이며 실제 ms가 아니다. (v27 과 같은 모델)
+// mode 1 보호 없음: 연결을 받을 때 센 인원으로 판단하고 나중에 저장한다(경쟁 상태).
+// mode 2 한 문장(SQLite): 저장하는 순간 확인과 저장이 한 번에, 쓰기는 하나씩 실행된다.
+// mode 3 한 문장(MySQL): 2와 같지만, 자리가 남은 동안 거의 같은 순간에 넣으려던 두 신청 중 하나가 교착 상태로 취소된다.
+// mode 4 비관적 락: 과정 줄을 잠그고 세므로 모든 신청이 잠금 앞에 한 줄로 선다(정원이 찬 뒤에도).
+// mode 5 바로 거절: 잠그기 전에 먼저 읽어, 정원이 찼으면 줄을 서지 않고 바로 거절한다.
+const N=100,CAP=30,DL=.8;
+function simulate(mode,k,seed){
+  const r=rng(seed),q=[];
+  for(let i=0;i<N;i++)q.push({a:r()*200,d:40+r()*110,L:10+r()*6});
+  q.sort((x,y)=>x.a-y.a);
+  const free=Array(k).fill(0),ev=[];
+  const okBy=t=>ev.filter(e=>e.kind==='ok'&&e.t<=t).length;
+  let lock=0;
+  for(const x of q){
+    const c=free.indexOf(Math.min(...free)),s=Math.max(x.a,free[c]);
+    let e;
+    if(mode===1)e={t:s+x.d,kind:okBy(s)<CAP?'ok':'rej'};
+    else if(mode<=3)e={t:s+x.d,kind:'?'};
+    else if(mode===5&&okBy(s)>=CAP)e={t:s+3,kind:'rej'};
+    else{lock=Math.max(s,lock)+x.L;e={t:lock,kind:okBy(lock-x.L)<CAP?'ok':'rej'}}
+    free[c]=e.t;ev.push(e);
+  }
+  ev.sort((a,b)=>a.t-b.t);
+  let n=0,prev=-1e9;
+  for(const e of ev){
+    if(e.kind==='?'){
+      if(n>=CAP)e.kind='rej';
+      else if(mode===3&&e.t-prev<DL)e.kind='err';
+      else{e.kind='ok';prev=e.t}
+    }
+    if(e.kind==='ok')n++;
+    e.count=n;
+  }
+  const c=k=>ev.filter(e=>e.kind===k).length;
+  return {accepted:n,over:Math.max(0,n-CAP),rejected:c('rej'),errors:c('err'),end:ev[ev.length-1].t,steps:ev};
+}
+
+// 자체 검사: 1단계는 연결 수보다 하나 적게 넘치고, 2~5단계는 정확히 30, 3단계 외에는 오류 0, 5단계가 4단계보다 빨리 끝난다
+for(let s=1;s<=20;s++)for(const k of [5,10,20]){
+  console.assert(simulate(1,k,s).over===k-1,'1단계: 넘친 수가 연결 수와 맞지 않음',k,s);
+  for(const m of [2,3,4,5])console.assert(simulate(m,k,s).accepted===CAP,'정원과 달라짐',m,k,s);
+  console.assert(simulate(3,k,s).errors<=15,'3단계: 오류 칸보다 많음',k,s);
+  console.assert(!simulate(2,k,s).errors&&!simulate(4,k,s).errors&&!simulate(5,k,s).errors,'3단계 외 오류',k,s);
+  console.assert(simulate(5,k,s).end<simulate(4,k,s).end,'5단계가 4단계보다 느림',k,s);
+}
+
+const STEP={
+  1:{what:'인원을 세고, 자리가 있으면 저장합니다. 연결 수를 바꿔 가며 눌러 보세요.',
+     real:'Spring 2단계. 정원 1명에 100명이 동시에 신청하자 연결 5개, 10개, 20개에서 정원을 4명, 9명, 19명 넘겼습니다(5회 모두 같음). 누리집의 처음 코드도 정원 1명에 2~3건을 넘겼습니다.'},
+  2:{what:'"정원이 남았을 때만 넣어라"를 SQL 한 문장으로 바꿨습니다. SQLite는 쓰기를 한 번에 하나씩만 합니다.',
+     real:'누리집(SQLite). 정원 30석에 100명, 1,000명, 1만 명이 동시에 신청한 모든 측정에서 초과 0건.'},
+  3:{what:'같은 한 문장을 MySQL로 옮겼습니다. MySQL은 줄 단위로 잠가 여러 신청을 동시에 처리합니다.',
+     real:'Spring 3단계. 정원 1명에 100명, 재시도 없이 5회 측정하자 교착 상태 오류가 3, 0, 0, 2, 0건 났습니다. SHOW ENGINE INNODB STATUS로 원인을 직접 읽고, 재시도를 넣어 0건으로 만들었습니다.'},
+  4:{what:'과정 줄을 먼저 잠그고 셉니다(비관적 락). 다른 신청은 잠금이 풀릴 때까지 줄을 섭니다. Spring API에 쓴 방식입니다.',
+     real:'Spring k6. 정원 30석에 100명, 3회 모두 30건 저장, 서버 오류 0건. 응답 p95는 615~691ms로 같은 PC의 누리집(63ms)보다 약 10배 느렸습니다. 이 줄서기가 원인이라고 보지만 아직 가설입니다.'},
+  5:{what:'잠그기 전에 먼저 읽어서, 정원이 찼으면 줄을 서지 않고 바로 거절합니다.',
+     real:'누리집. 정원이 찬 뒤 신청 처리량이 초당 4,075건에서 12,682건으로 늘었습니다. Spring에는 아직 넣지 않았고, 다음 실험입니다.'}
+};
+const VERDICT={
+  1:(x,k)=>'<b>정원 30명인데 '+x.accepted+'명이 접수됐습니다. 초과 '+x.over+'건.</b><br>연결 '+k+'개에서 동시에 처리되던 신청들이 저장되기 전의 같은 인원수를 읽고, 각자 자리가 있다고 판단했습니다. 연결 수를 바꿔 다시 눌러 보세요.',
+  2:x=>'<b>정확히 30명에서 멈췄고, 나머지 '+x.rejected+'건은 거부됐습니다.</b><br>확인과 저장이 한 문장이고 쓰기가 하나씩 실행되니, 그 사이에 다른 신청이 끼어들 수 없습니다. 같은 문장을 MySQL로 옮기면 어떻게 될까요?',
+  3:x=>x.errors?'<b>정원은 지켰지만, 자리가 남아 있을 때 '+x.errors+'명이 교착 상태 오류를 받았습니다.</b><br>거의 같은 순간에 넣으려던 두 신청이 서로의 잠금을 기다렸고, MySQL이 한쪽을 취소했습니다. 그래서 재시도를 넣었고, API에는 다음 단계의 방식을 썼습니다.'
+                :'<b>이번에는 오류 없이 30명에서 멈췄습니다.</b><br>교착 상태는 매번 나지 않습니다. 실제로도 5회 중 2회만 났습니다. 다시 눌러 보세요.',
+  4:x=>'<b>오류 없이 정확히 30명. 대신 100건이 모두 한 줄로 섰습니다.</b><br>정원이 찬 뒤에도 남은 '+x.rejected+'명이 잠금을 기다렸다가 한 명씩 "정원이 찼다"는 답을 받습니다.',
+  5:(x,k,r)=>'<b>정확히 30명, 4단계보다 약 '+r.toFixed(1)+'배 빨리 끝났습니다.</b><br>정원이 찬 뒤에 차례가 온 신청은 잠금 앞에 줄을 서지 않고 바로 거절됩니다.'
+};
+
+const $=id=>document.getElementById(id);
+const seats=$('seats'),over=$('over'),errs=$('errs'),run=$('run'),steps=$('steps'),pool=$('pool');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=(p,n,c)=>{for(let i=0;i<n;i++)p.appendChild(Object.assign(document.createElement('div'),{className:c}))};
+box(seats,CAP,'seat');box(over,20,'slot');box(errs,15,'slot e');
+let mode=1;
+
+function paint(count,rej,err){
+  [...seats.children].forEach((el,i)=>el.classList.toggle('on',i<count));
+  const extra=Math.max(0,count-CAP);
+  [...over.children].forEach((el,i)=>el.classList.toggle('on',i<extra));
+  [...errs.children].forEach((el,i)=>el.classList.toggle('on',i<err));
+  const a=$('accepted');a.textContent=count;a.className='big'+(count>CAP?' bad':'');
+  $('overN').textContent=extra;$('errN').textContent=err;$('rejected').textContent=rej;
+}
+function show(m){
+  mode=m;
+  [...steps.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+  $('what').textContent=STEP[m].what;
+  $('real').innerHTML='<b>실제로 잰 값</b> '+STEP[m].real;
+  $('verdict').textContent='버튼을 누르면 신청 100건이 거의 동시에 들어옵니다. 1단계부터 차례로 눌러 보세요.';
+  paint(0,0,0);
+}
+function timeBar(id,frac,ms){
+  const el=$(id);el.style.transition='none';el.style.width='0';el.offsetWidth;
+  el.style.transition=ms?'width '+ms+'ms linear':'none';el.style.width=(frac*100)+'%';
+}
+function lock(on){run.disabled=pool.disabled=on;[...steps.children].forEach(b=>b.disabled=on)}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.m)});
+show(1);
+
+run.addEventListener('click',()=>{
+  const k=+document.querySelector('[name=k]:checked').value,seed=Date.now()%100000,slow=still?0:1.5,res=simulate(mode,k,seed);
+  lock(true);paint(0,0,0);
+  $('verdict').textContent='신청 100건을 처리하고 있습니다.';
+  let ratio=0;
+  if(mode>=4){
+    const t4=mode===4?res.end:simulate(4,k,seed).end,t5=mode===5?res.end:simulate(5,k,seed).end,max=Math.max(t4,t5);
+    timeBar('t4',t4/max,mode===4?t4*slow:0);timeBar('t5',t5/max,mode===5?t5*slow:0);ratio=t4/t5;
+  }
+  let rej=0,err=0;
+  res.steps.forEach(s=>setTimeout(()=>{if(s.kind==='rej')rej++;if(s.kind==='err')err++;paint(s.count,rej,err)},s.t*slow));
+  setTimeout(()=>{
+    lock(false);
+    $('verdict').innerHTML=VERDICT[mode](res,k,ratio);
+  },res.end*slow+80);
+});
+
+// 영상은 화면에 보일 때만 재생한다 (움직임 줄이기 설정이면 멈춘 첫 화면만)
+if(!still){
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause();}),{threshold:.5});
+  document.querySelectorAll('video.inview').forEach(v=>vio.observe(v));
+}
+
+// 표지와 본문 전환: 주소에 # 위치가 없으면 표지, 있으면 본문
+const root=document.documentElement,site=$('site'),cover=$('cover');
+function sync(){const gate=location.hash.length<=1;root.classList.toggle('gate',gate);site.inert=gate;cover.inert=!gate;}
+function enter(){if(!root.classList.contains('gate'))return;history.pushState(null,'','#projects');scrollTo({top:0,behavior:'instant'});sync();}
+$('enter').addEventListener('click',e=>{e.preventDefault();enter();});
+// 표지가 끝까지 내려와 있을 때 아래로 가려는 움직임(휠, 방향키, 위로 밀기)도 본문을 연다
+const atEnd=()=>cover.scrollTop+cover.clientHeight>=cover.scrollHeight-2;
+cover.addEventListener('wheel',e=>{if(e.deltaY>20&&atEnd())enter();},{passive:true});
+addEventListener('keydown',e=>{if(root.classList.contains('gate')&&(e.key==='ArrowDown'||e.key==='PageDown')&&atEnd())enter();});
+let ty=null;
+cover.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+cover.addEventListener('touchend',e=>{if(ty!==null&&ty-e.changedTouches[0].clientY>60&&atEnd())enter();ty=null;},{passive:true});
+$('home').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname);sync();});
+addEventListener('popstate',sync);addEventListener('hashchange',sync);sync();
+// 다른 페이지에서 #위치로 들어오면 브라우저가 위치를 못 잡는 경우가 있어, 다 읽은 뒤 한 번 더 맞춘다
+if(location.hash.length>1)addEventListener('load',()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+</script>
+<script type="module">
+import { mountDither } from '../assets/fx/dither.js';
+mountDither(document.querySelector('.cover .fx'), { back: '#121317', front: '#ff6b3d', shape: 2 });
+</script>
+</body>
+</html>
